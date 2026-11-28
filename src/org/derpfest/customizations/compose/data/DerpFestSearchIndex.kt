@@ -223,11 +223,15 @@ object DerpFestSearchIndex {
             add(TARGET_BLUR, blurCat, generalSec, s(R.string.window_blurs),
                 Icons.Rounded.BlurOn, s(R.string.df_hub_blur_preview_summary),
                 "glass frosted window blur shade transparency")
-            add(TARGET_BLUR, blurCat, generalSec, s(R.string.blur_intensity_title),
-                Icons.Rounded.BlurOn, null, "blur radius strength percent")
-            add(TARGET_BLUR, blurCat, generalSec, s(R.string.heads_up_blur_title),
+            add(TARGET_BLUR, blurCat, s(R.string.df_blur_section_shade), s(R.string.blur_intensity_title),
+                Icons.Rounded.BlurOn, null, "shade blur radius strength percent opacity")
+            add(TARGET_BLUR, blurCat, s(R.string.df_blur_section_shade), s(R.string.df_blur_opacity_title),
+                Icons.Rounded.BlurOn, null, "shade transparency alpha opacity glass")
+            add(TARGET_BLUR, blurCat, s(R.string.df_blur_section_headsup), s(R.string.heads_up_blur_title),
                 Icons.Rounded.BlurOn, s(R.string.heads_up_blur_summary),
-                "heads up notification pop-up frosted blur")
+                "heads up notification pop-up frosted blur intensity opacity")
+            add(TARGET_BLUR, blurCat, s(R.string.df_blur_section_volume), s(R.string.df_blur_volume_intensity_title),
+                Icons.Rounded.BlurOn, null, "volume dialog panel blur intensity opacity transparency")
         }
 
         // --- Fonts ---

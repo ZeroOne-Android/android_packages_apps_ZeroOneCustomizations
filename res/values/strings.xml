@@ -970,4 +970,15 @@
     <string name="df_notif_section_headsup">Heads-up &amp; Pop-ups</string>
     <string name="df_headsup_section_behavior">Timing &amp; Behavior</string>
     <string name="df_headsup_section_filters">App Filters</string>
+
+    <!-- Per-surface blur & opacity -->
+    <string name="df_blur_section_shade">Notification Shade</string>
+    <string name="df_blur_section_headsup">Heads-up Notifications</string>
+    <string name="df_blur_section_volume">Volume Panel</string>
+    <string name="df_blur_opacity_title">Background opacity</string>
+    <string name="df_blur_opacity_default">Default</string>
+    <string name="df_blur_opacity_value">%1$d%%</string>
+    <string name="df_blur_headsup_intensity_title">Heads-up blur intensity</string>
+    <string name="df_blur_volume_intensity_title">Volume panel blur intensity</string>
+    <string name="df_blur_volume_zero_note">At 0%, volume panel blur is disabled over apps and games</string>
 </resources>
