@@ -30,8 +30,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.BlurOn
@@ -40,7 +42,9 @@ import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FlashlightOn
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -50,6 +54,7 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -529,6 +534,7 @@ fun NavRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     badgeText: String? = null,
+    enabled: Boolean = true,
 ) {
     val haptic = rememberHaptic()
     val colors = MaterialTheme.colorScheme
@@ -537,9 +543,11 @@ fun NavRow(
             haptic(Haptic.CLICK)
             onClick()
         },
+        enabled = enabled,
         modifier = modifier
             .fillMaxWidth()
-            .squishable(scaleDown = 0.96f),
+            .alpha(if (enabled) 1f else 0.5f)
+            .squishable(enabled, scaleDown = 0.96f),
         shape = MaterialTheme.shapes.large,
         color = colors.surfaceContainerHigh.copy(alpha = 0.7f),
     ) {
@@ -713,11 +721,15 @@ fun SettingSlider(
     step: Int = 1,
     unit: String = "",
     enabled: Boolean = true,
-    valueLabel: ((Int) -> String)? = null,
+    continuous: Boolean = false,
+    valueLabel: (@Composable (Int) -> String)? = null,
+    onValueChangeFinished: ((Int) -> Unit)? = null,
 ) {
     val haptic = rememberHaptic()
     var dragging by remember { mutableStateOf<Float?>(null) }
-    val shown = dragging?.let { snap(it, min, step) } ?: value
+    val shown = dragging?.let {
+        if (continuous) it.roundToInt().coerceIn(min, max) else snap(it, min, step).coerceIn(min, max)
+    } ?: value.coerceIn(min, max)
 
     Surface(
         modifier = modifier
@@ -754,20 +766,28 @@ fun SettingSlider(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Slider(
-                value = dragging ?: value.toFloat(),
+                value = (dragging ?: value.toFloat()).coerceIn(min.toFloat(), max.toFloat()),
                 enabled = enabled,
                 onValueChange = { raw ->
-                    val before = shown
+                    val beforeBucket = snap(dragging ?: value.toFloat(), min, step)
                     dragging = raw
-                    val now = snap(raw, min, step)
-                    if (now != before) {
+                    val now = if (continuous) raw.roundToInt().coerceIn(min, max)
+                    else snap(raw, min, step).coerceIn(min, max)
+                    val afterBucket = snap(raw, min, step)
+                    if (afterBucket != beforeBucket) {
                         haptic(Haptic.TICK)
+                    }
+                    if (now != shown) {
                         onValueChange(now)
                     }
                 },
-                onValueChangeFinished = { dragging = null },
+                onValueChangeFinished = {
+                    val finalVal = shown
+                    dragging = null
+                    onValueChangeFinished?.invoke(finalVal)
+                },
                 valueRange = min.toFloat()..max.toFloat(),
-                steps = ((max - min) / step - 1).coerceAtLeast(0),
+                steps = if (continuous) 0 else ((max - min) / step - 1).coerceAtLeast(0),
                 colors = SliderDefaults.colors(
                     thumbColor = MaterialTheme.colorScheme.primary,
                     activeTrackColor = MaterialTheme.colorScheme.primary,
@@ -779,6 +799,353 @@ fun SettingSlider(
 }
 
 private fun snap(raw: Float, min: Int, step: Int) = min + ((raw - min) / step).roundToInt() * step
+
+data class ChoiceItem<T>(
+    val value: T,
+    val title: String,
+    val summary: String? = null,
+    val icon: ImageVector? = null,
+)
+
+/** Single-select radio card list with dynamic Monet primaryContainer highlight. */
+@Composable
+fun <T> ChoiceList(
+    choices: List<ChoiceItem<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val haptic = rememberHaptic()
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.5f),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        choices.forEach { choice ->
+            val isSelected = choice.value == selected
+            val containerColor by animateColorAsState(
+                if (isSelected) colors.primaryContainer
+                else colors.surfaceContainerHigh.copy(alpha = 0.7f),
+                label = "choice_container",
+            )
+            val titleColor by animateColorAsState(
+                if (isSelected) colors.onPrimaryContainer else colors.onSurface,
+                label = "choice_title",
+            )
+            val subColor by animateColorAsState(
+                if (isSelected) colors.onPrimaryContainer.copy(alpha = 0.8f)
+                else colors.onSurfaceVariant,
+                label = "choice_sub",
+            )
+
+            Surface(
+                onClick = {
+                    if (!isSelected) {
+                        haptic(Haptic.CLICK)
+                        onSelect(choice.value)
+                    }
+                },
+                enabled = enabled,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .squishable(enabled, scaleDown = 0.96f),
+                shape = if (isSelected) MaterialTheme.shapes.extraLarge else MaterialTheme.shapes.large,
+                color = containerColor,
+                border = if (isSelected) BorderStroke(1.5.dp, colors.primary) else null,
+            ) {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    choice.icon?.let { icon ->
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (isSelected) colors.primary
+                                    else colors.secondaryContainer.copy(alpha = 0.65f),
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                tint = if (isSelected) colors.onPrimary else colors.onSecondaryContainer,
+                                modifier = Modifier.size(19.dp),
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = choice.title,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = titleColor,
+                        )
+                        if (!choice.summary.isNullOrEmpty()) {
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = choice.summary,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = subColor,
+                            )
+                        }
+                    }
+                    if (isSelected) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Icon(
+                            imageVector = Icons.Rounded.Check,
+                            contentDescription = null,
+                            tint = colors.primary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Compact 2-column Monet choice grid for selecting visual styles without long scrolling. */
+@Composable
+fun <T> CompactChoiceGrid(
+    choices: List<ChoiceItem<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val haptic = rememberHaptic()
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.5f),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        choices.chunked(2).forEach { rowItems ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                rowItems.forEach { choice ->
+                    val isSelected = choice.value == selected
+                    val bg by animateColorAsState(
+                        if (isSelected) colors.primaryContainer
+                        else colors.surfaceContainerHigh.copy(alpha = 0.7f),
+                        label = "grid_choice_bg",
+                    )
+                    val titleColor by animateColorAsState(
+                        if (isSelected) colors.onPrimaryContainer else colors.onSurface,
+                        label = "grid_choice_fg",
+                    )
+                    Surface(
+                        onClick = {
+                            if (!isSelected) {
+                                haptic(Haptic.CLICK)
+                                onSelect(choice.value)
+                            }
+                        },
+                        enabled = enabled,
+                        modifier = Modifier
+                            .weight(1f)
+                            .squishable(enabled, scaleDown = 0.95f),
+                        shape = MaterialTheme.shapes.large,
+                        color = bg,
+                        border = if (isSelected) BorderStroke(1.5.dp, colors.primary) else null,
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                choice.icon?.let { icon ->
+                                    Box(
+                                        modifier = Modifier
+                                            .size(32.dp)
+                                            .clip(CircleShape)
+                                            .background(
+                                                if (isSelected) colors.primary
+                                                else colors.secondaryContainer.copy(alpha = 0.7f),
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(
+                                            imageVector = icon,
+                                            contentDescription = null,
+                                            tint = if (isSelected) colors.onPrimary
+                                            else colors.onSecondaryContainer,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+                                }
+                                if (isSelected) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        tint = colors.primary,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
+                            Text(
+                                text = choice.title,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                                color = titleColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (!choice.summary.isNullOrEmpty()) {
+                                Text(
+                                    text = choice.summary,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (isSelected) colors.onPrimaryContainer.copy(alpha = 0.8f)
+                                    else colors.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                }
+                if (rowItems.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+/** Row showing the active choice pill; tapping opens a scrollable Monet choice dialog. */
+@Composable
+fun <T> ChoiceDialogRow(
+    title: String,
+    summary: String?,
+    icon: ImageVector,
+    choices: List<ChoiceItem<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    badgeOverride: String? = null,
+) {
+    var open by remember { mutableStateOf(false) }
+    val selectedLabel = badgeOverride ?: choices.firstOrNull { it.value == selected }?.title
+
+    NavRow(
+        title = title,
+        summary = summary,
+        icon = icon,
+        badgeText = selectedLabel,
+        enabled = enabled,
+        onClick = { open = true },
+        modifier = modifier,
+    )
+
+    if (open) {
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                )
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    ChoiceList(
+                        choices = choices,
+                        selected = selected,
+                        onSelect = { value ->
+                            onSelect(value)
+                            open = false
+                        },
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { open = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
+    }
+}
+
+/** Expressive tonal banner card with optional action chip (e.g. Dual Shade notice). */
+@Composable
+fun InfoBannerCard(
+    title: String,
+    summary: String,
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Rounded.Info,
+    actionLabel: String? = null,
+    onActionClick: (() -> Unit)? = null,
+) {
+    val colors = MaterialTheme.colorScheme
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(
+            containerColor = colors.secondaryContainer.copy(alpha = 0.72f),
+        ),
+    ) {
+        Column(modifier = Modifier.padding(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Surface(
+                    shape = CircleShape,
+                    color = colors.secondary.copy(alpha = 0.16f),
+                    modifier = Modifier.size(36.dp),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = colors.onSecondaryContainer,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onSecondaryContainer,
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSecondaryContainer.copy(alpha = 0.85f),
+            )
+            if (actionLabel != null && onActionClick != null) {
+                Spacer(modifier = Modifier.height(12.dp))
+                StatusChip(
+                    label = actionLabel,
+                    onHero = false,
+                    onClick = onActionClick,
+                )
+            }
+        }
+    }
+}
 
 /**
  * Compact live glass preview card for Window Blurs on the hub.

@@ -958,4 +958,16 @@
     <string name="df_hub_section_network">Network speed</string>
     <string name="df_hub_section_ticker">Ticker &amp; lyrics</string>
     <string name="df_hub_section_gestures">Gestures &amp; power menu</string>
+
+    <!-- Phase 2 Compose pages -->
+    <string name="df_blur_controls_title">Glass &amp; Blur Controls</string>
+    <string name="df_blur_reset">Reset</string>
+    <string name="df_blur_preview_headsup_title">Message</string>
+    <string name="df_blur_preview_headsup_body">Frosted heads-up preview</string>
+    <string name="df_qs_section_panel">Panel &amp; Tiles</string>
+    <string name="df_qs_section_header_appearance">Appearance &amp; Header</string>
+    <string name="df_qs_section_data_footer">Data Usage &amp; Footer</string>
+    <string name="df_notif_section_headsup">Heads-up &amp; Pop-ups</string>
+    <string name="df_headsup_section_behavior">Timing &amp; Behavior</string>
+    <string name="df_headsup_section_filters">App Filters</string>
 </resources>

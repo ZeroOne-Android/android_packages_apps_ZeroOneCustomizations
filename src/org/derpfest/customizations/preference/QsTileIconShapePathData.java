@@ -14,9 +14,9 @@ import java.util.Map;
 /**
  * SVG path strings for classic QS tile icon masks (100x100 viewBox unless noted).
  */
-final class QsTileIconShapePathData {
+public final class QsTileIconShapePathData {
 
-    static final String DEFAULT_KEY = "circle";
+    public static final String DEFAULT_KEY = "circle";
     private static final float DEFAULT_VIEW_BOX = 100f;
 
     private static final class MaskSpec {
@@ -197,7 +197,7 @@ final class QsTileIconShapePathData {
     static final float PREVIEW_OUTLINE_STYLE_DARK_STROKE_FRAC = 2.2f / PREVIEW_CLASSIC_CIRCLE_DP;
 
     /** Path for list preview; dotted / squaremedo use ornament artwork, not the filled mask. */
-    static String pathDataForPreview(String shapeKey) {
+    public static String pathDataForPreview(String shapeKey) {
         if ("dotted_circle".equals(shapeKey)) {
             return DOTTED_CIRCLE_ORNAMENT_PATH;
         }
@@ -207,7 +207,7 @@ final class QsTileIconShapePathData {
         return pathStringForKey(shapeKey);
     }
 
-    static float viewBoxForPreview(String shapeKey) {
+    public static float viewBoxForPreview(String shapeKey) {
         if ("dotted_circle".equals(shapeKey) || "squaremedo".equals(shapeKey)) {
             return DOTTED_ORNAMENT_VIEW_BOX;
         }
@@ -215,7 +215,7 @@ final class QsTileIconShapePathData {
     }
 
     /** Non-zero means stroke-only preview (outline ring). */
-    static float previewStrokeFractionFor(String shapeKey) {
+    public static float previewStrokeFractionFor(String shapeKey) {
         if ("outline_style".equals(shapeKey) || "solid_circle_ring".equals(shapeKey)) {
             return PREVIEW_OUTLINE_STROKE_FRACTION;
         }
