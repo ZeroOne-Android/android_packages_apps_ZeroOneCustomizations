@@ -1,45 +1,46 @@
 /*
  * SPDX-FileCopyrightText: Project Fluid
  * SPDX-FileCopyrightText: DerpFest AOSP
+ * SPDX-FileCopyrightText: 2026 Fakhri Adi Saputra
  * SPDX-License-Identifier: Apache-2.0
  */
 
 package org.derpfest.customizations
 
-import com.android.internal.logging.nano.MetricsProto.MetricsEvent
-
 import android.os.Bundle
-
-import androidx.preference.Preference
-import androidx.appcompat.app.ActionBar
-
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
-import org.derpfest.customizations.utils.DeviceUtils
+import org.derpfest.customizations.compose.screens.DerpFestHubScreen
+import org.derpfest.customizations.compose.theme.DerpFestTheme
 
-class DerpFestCustomizations : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
+class DerpFestCustomizations : SettingsPreferenceFragment() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-        addPreferencesFromResource(R.xml.home)
-        updateLiveStatusSummary()
+        // Rendered in Jetpack Compose via onCreateView; all existing fragments remain reachable.
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View = ComposeView(requireContext()).apply {
+        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+        setContent {
+            DerpFestTheme {
+                DerpFestHubScreen()
+            }
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        updateLiveStatusSummary()
-    }
-
-    private fun updateLiveStatusSummary() {
-        val pref = findPreference<Preference>("live_status") ?: return
-        pref.summary = if (DeviceUtils.hasCenteredCutout(requireContext())) {
-            getString(R.string.live_status_summary)
-        } else {
-            getString(R.string.live_status_summary_no_cutout)
-        }
-    }
-
-    override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
-        return true
+        activity?.title = getString(R.string.customisation_settings_title)
     }
 
     override fun getMetricsCategory(): Int = MetricsEvent.DERPFEST

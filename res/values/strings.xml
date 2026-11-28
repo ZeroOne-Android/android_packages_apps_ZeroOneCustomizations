@@ -920,4 +920,42 @@
     <string name="accesscard_title">Access cards</string>
     <string name="accesscard_summary">Enable AccessCard and its Quick Settings entry. Card support varies by device.</string>
     <string name="accesscard_toggle_error">Could not change AccessCard availability. Try again.</string>
+
+    <!-- DerpFest Bento Hub -->
+    <string name="df_hub_title">DerpFest</string>
+    <string name="df_hub_subtitle">Personalize system visuals, motion, and controls</string>
+    <string name="df_hub_search_hint">Search customizations\u2026</string>
+    <string name="df_hub_search_clear">Clear search</string>
+    <string name="df_hub_search_no_match">No customization settings match \"%1$s\"</string>
+    <plurals name="df_hub_search_results">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+    <string name="df_hub_metric_theme">Theme</string>
+    <string name="df_hub_metric_blur">Blur</string>
+    <string name="df_hub_metric_qs">QS Style</string>
+    <string name="df_hub_chip_onyx" translatable="false">Onyx Edition</string>
+    <string name="df_hub_chip_rom" translatable="false">DerpFest 17</string>
+    <string name="df_hub_quick_controls">Quick Controls</string>
+    <string name="df_hub_state_on">On</string>
+    <string name="df_hub_state_off">Off</string>
+    <string name="df_hub_quick_blur_title">Window blurs</string>
+    <string name="df_hub_quick_blur_summary_on">Intensity %1$d%%</string>
+    <string name="df_hub_quick_blur_summary_off">Glass blur disabled</string>
+    <string name="df_hub_quick_headsup_blur_title">Heads-up blur</string>
+    <string name="df_hub_quick_headsup_blur_summary">Frosted pop-up cards</string>
+    <string name="df_hub_quick_headsup_blur_locked">Requires window blurs</string>
+    <string name="df_hub_quick_edge_light_title">Edge lighting</string>
+    <string name="df_hub_quick_edge_light_summary">Ambient glow alerts</string>
+    <string name="df_hub_quick_dynamic_bar_summary">Live pill events</string>
+    <string name="df_hub_blur_preview_summary">Live frosted glass intensity &amp; heads-up blur</string>
+    <string name="df_hub_section_appearance">Appearance &amp; Theme</string>
+    <string name="df_hub_section_system_ui">System UI &amp; Bars</string>
+    <string name="df_hub_section_alerts_input">Notifications &amp; Controls</string>
+    <string name="df_hub_section_system">Privacy, System &amp; Info</string>
+    <string name="df_hub_badge_active">Active</string>
+    <string name="df_hub_section_general">General</string>
+    <string name="df_hub_section_network">Network speed</string>
+    <string name="df_hub_section_ticker">Ticker &amp; lyrics</string>
+    <string name="df_hub_section_gestures">Gestures &amp; power menu</string>
 </resources>
