@@ -116,6 +116,8 @@ class DerpFestHubState(private val context: Context) {
         private set
     var monetStyleLabel by mutableStateOf(readMonetStyleLabel())
         private set
+    var animationPresetLabel by mutableStateOf(readAnimationPresetLabel())
+        private set
     var activeFontName by mutableStateOf<String?>(null)
         internal set
 
@@ -129,6 +131,7 @@ class DerpFestHubState(private val context: Context) {
         dynamicBarEnabled = readDynamicBarEnabled()
         qsPanelCircular = readQsPanelCircular()
         monetStyleLabel = readMonetStyleLabel()
+        animationPresetLabel = readAnimationPresetLabel()
     }
 
     fun updateDarkMode(enabled: Boolean) {
@@ -211,6 +214,23 @@ class DerpFestHubState(private val context: Context) {
         return if (index in entries.indices) entries[index] else entries.firstOrNull().orEmpty()
     }
 
+    private fun readAnimationPresetLabel(): String {
+        val raw = Settings.System.getStringForUser(
+            cr,
+            Settings.System.SYSTEM_ANIMATION_PRESET,
+            UserHandle.USER_CURRENT,
+        )
+        val resId = when (raw) {
+            "coloros" -> R.string.df_anim_preset_coloros
+            "ios" -> R.string.df_anim_preset_ios
+            "hyperos" -> R.string.df_anim_preset_hyperos
+            "oneui" -> R.string.df_anim_preset_oneui
+            "turbo" -> R.string.df_anim_preset_turbo
+            else -> R.string.df_anim_preset_default
+        }
+        return context.getString(resId)
+    }
+
     companion object {
         private const val DEFAULT_BLUR_INTENSITY = 100
         private const val DEFAULT_MONET_STYLE = "TONAL_SPOT"
@@ -249,6 +269,7 @@ fun rememberDerpFestHubState(): DerpFestHubState {
             Settings.System.getUriFor(DerpFestHubState.KEY_DYNAMIC_BAR_ENABLED),
             Settings.Secure.getUriFor(DerpFestHubState.KEY_QS_PANEL_STYLE),
             Settings.Secure.getUriFor(Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES),
+            Settings.System.getUriFor(Settings.System.SYSTEM_ANIMATION_PRESET),
         )
         uris.forEach { uri ->
             runCatching { cr.registerContentObserver(uri, false, observer) }

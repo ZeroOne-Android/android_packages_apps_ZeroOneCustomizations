@@ -6,13 +6,22 @@
 package org.derpfest.customizations.compose.screens
 
 import android.content.Context
+import android.os.UserHandle
 import android.provider.Settings
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Block
@@ -20,28 +29,36 @@ import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.NotificationsPaused
+import androidx.compose.material.icons.rounded.RoundedCorner
 import androidx.compose.material.icons.rounded.Snooze
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.android.settings.R
 import org.derpfest.customizations.compose.components.ChoiceDialogRow
 import org.derpfest.customizations.compose.components.ChoiceItem
 import org.derpfest.customizations.compose.components.NavRow
+import org.derpfest.customizations.compose.components.SettingSlider
 import org.derpfest.customizations.compose.components.SettingSwitch
 import org.derpfest.customizations.compose.components.SettingsCard
 import org.derpfest.customizations.compose.data.DerpFestTarget
@@ -87,6 +104,16 @@ fun HeadsUpSettingsScreen(modifier: Modifier = Modifier) {
     var snoozeMs by remember {
         mutableIntStateOf(
             Settings.System.getInt(cr, Settings.System.HEADS_UP_NOTIFICATION_SNOOZE, defaultSnooze),
+        )
+    }
+    var cornerRadiusDp by remember {
+        mutableIntStateOf(
+            Settings.System.getIntForUser(
+                cr,
+                Settings.System.HEADS_UP_CORNER_RADIUS,
+                -1,
+                UserHandle.USER_CURRENT,
+            ),
         )
     }
 
@@ -135,7 +162,10 @@ fun HeadsUpSettingsScreen(modifier: Modifier = Modifier) {
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // 1. Master toggle card
+            // 1. Live Heads-Up Corner Preview
+            HeadsUpCornerPreviewCard(cornerRadiusDp = cornerRadiusDp)
+
+            // 2. Master toggle card
             SettingsCard(
                 title = stringResource(R.string.heads_up_notifications_title),
                 icon = Icons.Rounded.NotificationsActive,
@@ -151,6 +181,55 @@ fun HeadsUpSettingsScreen(modifier: Modifier = Modifier) {
                             cr,
                             Settings.Global.HEADS_UP_NOTIFICATIONS_ENABLED,
                             if (value) 1 else 0,
+                        )
+                    },
+                )
+            }
+
+            // 3. Appearance (Corner Radius) Card
+            SettingsCard(
+                title = stringResource(R.string.df_headsup_section_appearance),
+                icon = Icons.Rounded.RoundedCorner,
+                trailing = if (cornerRadiusDp >= 0) {
+                    {
+                        TextButton(
+                            onClick = {
+                                cornerRadiusDp = -1
+                                Settings.System.putIntForUser(
+                                    cr,
+                                    Settings.System.HEADS_UP_CORNER_RADIUS,
+                                    -1,
+                                    UserHandle.USER_CURRENT,
+                                )
+                            },
+                        ) {
+                            Text(stringResource(R.string.df_blur_reset))
+                        }
+                    }
+                } else null,
+            ) {
+                val sliderValue = if (cornerRadiusDp < 0) 24 else cornerRadiusDp.coerceIn(0, 32)
+                SettingSlider(
+                    title = stringResource(R.string.df_headsup_corner_radius_title),
+                    value = sliderValue,
+                    min = 0,
+                    max = 32,
+                    step = 2,
+                    enabled = enabled,
+                    valueLabel = { v ->
+                        if (cornerRadiusDp < 0) {
+                            stringResource(R.string.df_headsup_corner_radius_default)
+                        } else {
+                            stringResource(R.string.df_headsup_corner_radius_dp, v)
+                        }
+                    },
+                    onValueChange = { value ->
+                        cornerRadiusDp = value
+                        Settings.System.putIntForUser(
+                            cr,
+                            Settings.System.HEADS_UP_CORNER_RADIUS,
+                            value,
+                            UserHandle.USER_CURRENT,
                         )
                     },
                 )
@@ -243,6 +322,75 @@ fun HeadsUpSettingsScreen(modifier: Modifier = Modifier) {
                         )
                     },
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeadsUpCornerPreviewCard(cornerRadiusDp: Int) {
+    val colors = MaterialTheme.colorScheme
+    val effectiveRadius = (if (cornerRadiusDp < 0) 24 else cornerRadiusDp.coerceIn(0, 32)).dp
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.extraLarge)
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        colors.primaryContainer.copy(alpha = 0.5f),
+                        colors.secondaryContainer.copy(alpha = 0.45f),
+                    ),
+                ),
+            )
+            .border(
+                1.dp,
+                colors.outlineVariant.copy(alpha = 0.3f),
+                MaterialTheme.shapes.extraLarge,
+            )
+            .padding(18.dp),
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(effectiveRadius),
+            color = colors.surfaceContainer.copy(alpha = 0.94f),
+            tonalElevation = 4.dp,
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.Rounded.NotificationsActive,
+                        contentDescription = null,
+                        tint = colors.onPrimaryContainer,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.df_headsup_preview_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.onSurface,
+                    )
+                    Text(
+                        text = stringResource(R.string.df_headsup_preview_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
             }
         }
     }

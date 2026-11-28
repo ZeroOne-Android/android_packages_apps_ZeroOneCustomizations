@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Close
@@ -291,6 +292,13 @@ fun DerpFestHubScreen(modifier: Modifier = Modifier) {
                     summary = stringResource(R.string.gradients_summary),
                     icon = Icons.Rounded.Gradient,
                     onClick = { openTarget(DerpFestSearchIndex.TARGET_GRADIENTS) },
+                )
+                NavRow(
+                    title = stringResource(R.string.df_anim_title),
+                    summary = stringResource(R.string.df_anim_summary),
+                    icon = Icons.Rounded.Animation,
+                    badgeText = state.animationPresetLabel,
+                    onClick = { openTarget(DerpFestSearchIndex.TARGET_ANIMATIONS) },
                 )
             }
 

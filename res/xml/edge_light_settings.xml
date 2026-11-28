@@ -19,6 +19,12 @@
         android:key="edge_light_enabled"
         android:title="@string/enable" />
 
+    <org.derpfest.support.preferences.SystemSettingSwitchPreference
+        android:key="edge_light_in_game"
+        android:title="@string/edge_light_in_game_title"
+        android:summary="@string/edge_light_in_game_summary"
+        android:defaultValue="false" />
+
     <org.derpfest.support.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_pulse_count"
         android:title="@string/edge_light_pulse_count_title"

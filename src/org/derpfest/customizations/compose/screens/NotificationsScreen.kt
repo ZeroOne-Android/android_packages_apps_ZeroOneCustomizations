@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.DoNotDisturbOff
 import androidx.compose.material.icons.rounded.FlashlightOn
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.ShortText
+import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -83,6 +84,14 @@ fun NotificationsScreen(modifier: Modifier = Modifier) {
             UserHandle.USER_CURRENT,
         ) != 0
 
+    fun readEdgeLightInGame() =
+        Settings.System.getIntForUser(
+            cr,
+            Settings.System.EDGE_LIGHT_IN_GAME,
+            0,
+            UserHandle.USER_CURRENT,
+        ) != 0
+
     fun readFlashOnCall() =
         Settings.System.getIntForUser(
             cr,
@@ -112,6 +121,7 @@ fun NotificationsScreen(modifier: Modifier = Modifier) {
     var blursEnabled by remember { mutableStateOf(readBlursEnabled()) }
     var headsUpBlur by remember { mutableStateOf(readHeadsUpBlur()) }
     var edgeLightEnabled by remember { mutableStateOf(readEdgeLightEnabled()) }
+    var edgeLightInGame by remember { mutableStateOf(readEdgeLightInGame()) }
 
     var flashOnCall by remember { mutableIntStateOf(readFlashOnCall()) }
     var flashIgnoreDnd by remember { mutableStateOf(readFlashIgnoreDnd()) }
@@ -125,6 +135,7 @@ fun NotificationsScreen(modifier: Modifier = Modifier) {
                 blursEnabled = readBlursEnabled()
                 headsUpBlur = readHeadsUpBlur()
                 edgeLightEnabled = readEdgeLightEnabled()
+                edgeLightInGame = readEdgeLightInGame()
                 flashOnCall = readFlashOnCall()
                 flashIgnoreDnd = readFlashIgnoreDnd()
                 flashRate = readFlashRate()
@@ -223,6 +234,21 @@ fun NotificationsScreen(modifier: Modifier = Modifier) {
                         if (edgeLightEnabled) R.string.df_hub_state_on else R.string.df_hub_state_off,
                     ),
                     onClick = { launchDerpFestTarget(context, DerpFestSearchIndex.TARGET_EDGE_LIGHT) },
+                )
+                SettingSwitch(
+                    title = stringResource(R.string.edge_light_in_game_title),
+                    subtitle = stringResource(R.string.edge_light_in_game_summary),
+                    checked = edgeLightInGame,
+                    icon = Icons.Rounded.SportsEsports,
+                    onCheckedChange = { enabled ->
+                        edgeLightInGame = enabled
+                        Settings.System.putIntForUser(
+                            cr,
+                            Settings.System.EDGE_LIGHT_IN_GAME,
+                            if (enabled) 1 else 0,
+                            UserHandle.USER_CURRENT,
+                        )
+                    },
                 )
             }
 

@@ -62,7 +62,11 @@ import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.RoundedCorner
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.ViewModule
+import androidx.compose.material.icons.rounded.ViewStream
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -166,6 +170,12 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
     var lunarCalendar by remember { mutableStateOf(getSysInt(KEY_QS_LUNAR_CALENDAR, 0) != 0) }
 
     var brightnessShape by remember { mutableIntStateOf(getSysInt(KEY_QS_BRIGHTNESS_SHAPE, 0)) }
+    var sliderThickness by remember {
+        mutableIntStateOf(getSysInt(Settings.System.QS_SLIDER_THICKNESS, 0))
+    }
+    var sliderThumbShape by remember {
+        mutableIntStateOf(getSysInt(Settings.System.QS_SLIDER_THUMB_SHAPE, 0))
+    }
     var brightnessNewTint by remember { mutableStateOf(getSysInt(KEY_QS_BRIGHTNESS_NEW_TINT, 0) != 0) }
     var showAutoBrightness by remember {
         mutableStateOf(
@@ -173,6 +183,20 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                 cr,
                 KEY_QS_SHOW_AUTO_BRIGHTNESS,
                 1,
+                UserHandle.USER_CURRENT,
+            ) != 0,
+        )
+    }
+
+    var volumePanelStyle by remember {
+        mutableIntStateOf(getSysInt(Settings.System.VOLUME_PANEL_STYLE, 0))
+    }
+    var volumePanelOnLeft by remember {
+        mutableStateOf(
+            LineageSettings.Secure.getIntForUser(
+                cr,
+                LineageSettings.Secure.VOLUME_PANEL_ON_LEFT,
+                0,
                 UserHandle.USER_CURRENT,
             ) != 0,
         )
@@ -274,6 +298,8 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                 tileIconShape = tileIconShape,
                 hideLabels = hideLabels,
                 brightnessShape = brightnessShape,
+                sliderThickness = sliderThickness,
+                sliderThumbShape = sliderThumbShape,
                 showAutoBrightness = showAutoBrightness,
             )
 
@@ -444,9 +470,9 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                 )
             }
 
-            // 5. Brightness Slider Card
+            // 5. QS Sliders Card (Brightness & Volume sliders)
             SettingsCard(
-                title = stringResource(R.string.brightness_category_title),
+                title = stringResource(R.string.df_qs_section_sliders),
                 icon = Icons.Rounded.BrightnessHigh,
             ) {
                 Text(
@@ -462,6 +488,73 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                     onSelect = { value ->
                         brightnessShape = value
                         putSysInt(KEY_QS_BRIGHTNESS_SHAPE, value)
+                    },
+                )
+                Text(
+                    text = stringResource(R.string.df_qs_slider_thickness_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+                )
+                CompactChoiceGrid(
+                    choices = listOf(
+                        ChoiceItem(
+                            value = 1,
+                            title = stringResource(R.string.df_qs_slider_thickness_thin),
+                            icon = Icons.Rounded.LinearScale,
+                        ),
+                        ChoiceItem(
+                            value = 0,
+                            title = stringResource(R.string.df_qs_slider_thickness_normal),
+                            icon = Icons.Rounded.Tune,
+                        ),
+                        ChoiceItem(
+                            value = 2,
+                            title = stringResource(R.string.df_qs_slider_thickness_thick),
+                            icon = Icons.Rounded.ViewStream,
+                        ),
+                    ),
+                    selected = sliderThickness,
+                    onSelect = { value ->
+                        sliderThickness = value
+                        putSysInt(Settings.System.QS_SLIDER_THICKNESS, value)
+                    },
+                )
+                Text(
+                    text = stringResource(R.string.df_qs_slider_thumb_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+                )
+                CompactChoiceGrid(
+                    choices = listOf(
+                        ChoiceItem(
+                            value = 0,
+                            title = stringResource(R.string.df_qs_slider_thumb_bar),
+                            icon = Icons.Rounded.LinearScale,
+                        ),
+                        ChoiceItem(
+                            value = 1,
+                            title = stringResource(R.string.df_qs_slider_thumb_circle),
+                            icon = Icons.Rounded.Circle,
+                        ),
+                        ChoiceItem(
+                            value = 2,
+                            title = stringResource(R.string.df_qs_slider_thumb_pill),
+                            icon = Icons.Rounded.RoundedCorner,
+                        ),
+                        ChoiceItem(
+                            value = 3,
+                            title = stringResource(R.string.df_qs_slider_thumb_hidden),
+                            icon = Icons.Rounded.VisibilityOff,
+                        ),
+                    ),
+                    selected = sliderThumbShape,
+                    onSelect = { value ->
+                        sliderThumbShape = value
+                        putSysInt(Settings.System.QS_SLIDER_THUMB_SHAPE, value)
                     },
                 )
                 SettingSwitch(
@@ -484,6 +577,58 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                         LineageSettings.Secure.putIntForUser(
                             cr,
                             KEY_QS_SHOW_AUTO_BRIGHTNESS,
+                            if (enabled) 1 else 0,
+                            UserHandle.USER_CURRENT,
+                        )
+                    },
+                )
+            }
+
+            // 6. Volume Panel Style & Side Card
+            SettingsCard(
+                title = stringResource(R.string.df_volume_panel_section),
+                icon = Icons.Rounded.VolumeUp,
+            ) {
+                VolumePanelPreviewBox(
+                    isHorizontal = volumePanelStyle == 1,
+                    onLeft = volumePanelOnLeft,
+                )
+                Text(
+                    text = stringResource(R.string.df_volume_panel_style_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+                )
+                CompactChoiceGrid(
+                    choices = listOf(
+                        ChoiceItem(
+                            value = 0,
+                            title = stringResource(R.string.df_volume_panel_vertical),
+                            icon = Icons.Rounded.VolumeUp,
+                        ),
+                        ChoiceItem(
+                            value = 1,
+                            title = stringResource(R.string.df_volume_panel_horizontal),
+                            icon = Icons.Rounded.LinearScale,
+                        ),
+                    ),
+                    selected = volumePanelStyle,
+                    onSelect = { value ->
+                        volumePanelStyle = value
+                        putSysInt(Settings.System.VOLUME_PANEL_STYLE, value)
+                    },
+                )
+                SettingSwitch(
+                    title = stringResource(R.string.df_volume_panel_left_title),
+                    subtitle = stringResource(R.string.df_volume_panel_left_summary),
+                    checked = volumePanelOnLeft,
+                    icon = Icons.Rounded.SwapHoriz,
+                    onCheckedChange = { enabled ->
+                        volumePanelOnLeft = enabled
+                        LineageSettings.Secure.putIntForUser(
+                            cr,
+                            LineageSettings.Secure.VOLUME_PANEL_ON_LEFT,
                             if (enabled) 1 else 0,
                             UserHandle.USER_CURRENT,
                         )
@@ -577,6 +722,8 @@ private fun QsPanelLivePreviewCard(
     tileIconShape: String,
     hideLabels: Boolean,
     brightnessShape: Int,
+    sliderThickness: Int,
+    sliderThumbShape: Int,
     showAutoBrightness: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -586,11 +733,16 @@ private fun QsPanelLivePreviewCard(
         3 -> 28.dp
         else -> 14.dp
     }
+    val sliderHeight = when (sliderThickness) {
+        1 -> 18.dp
+        2 -> 34.dp
+        else -> 26.dp
+    }
     val sliderCorner = when (brightnessShape) {
         1 -> 24.dp
         2 -> 8.dp
         else -> 14.dp
-    }
+    }.coerceAtMost(sliderHeight / 2f)
 
     Box(
         modifier = Modifier
@@ -719,32 +871,76 @@ private fun QsPanelLivePreviewCard(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .height(26.dp)
-                            .clip(RoundedCornerShape(sliderCorner))
-                            .background(colors.surfaceBright),
+                            .height((sliderHeight + 8.dp).coerceAtLeast(26.dp)),
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth(0.65f)
-                                .fillMaxHeight()
+                                .fillMaxWidth()
+                                .height(sliderHeight)
                                 .clip(RoundedCornerShape(sliderCorner))
-                                .background(colors.primary),
-                        )
-                        Icon(
-                            imageVector = Icons.Rounded.BrightnessHigh,
-                            contentDescription = null,
-                            tint = colors.onPrimary,
-                            modifier = Modifier
-                                .padding(start = 10.dp)
-                                .size(14.dp),
-                        )
+                                .background(colors.surfaceBright),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(0.64f)
+                                    .fillMaxHeight()
+                                    .clip(RoundedCornerShape(sliderCorner))
+                                    .background(colors.primary),
+                            )
+                            Icon(
+                                imageVector = Icons.Rounded.BrightnessHigh,
+                                contentDescription = null,
+                                tint = colors.onPrimary,
+                                modifier = Modifier
+                                    .padding(start = 8.dp)
+                                    .size(if (sliderThickness == 1) 12.dp else 14.dp),
+                            )
+                        }
+                        if (sliderThumbShape != 3) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Spacer(modifier = Modifier.weight(0.64f))
+                                when (sliderThumbShape) {
+                                    1 -> Box(
+                                        modifier = Modifier
+                                            .size((sliderHeight * 0.72f).coerceIn(14.dp, 22.dp))
+                                            .clip(CircleShape)
+                                            .background(colors.primary)
+                                            .border(2.dp, colors.surfaceContainer, CircleShape),
+                                    )
+                                    2 -> Box(
+                                        modifier = Modifier
+                                            .width(8.dp)
+                                            .height(sliderHeight + 4.dp)
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(colors.primary)
+                                            .border(
+                                                1.5.dp,
+                                                colors.surfaceContainer,
+                                                RoundedCornerShape(4.dp),
+                                            ),
+                                    )
+                                    else -> Box(
+                                        modifier = Modifier
+                                            .width(4.dp)
+                                            .height(sliderHeight + 6.dp)
+                                            .clip(RoundedCornerShape(2.dp))
+                                            .background(colors.primary),
+                                    )
+                                }
+                                Spacer(modifier = Modifier.weight(0.36f))
+                            }
+                        }
                     }
                     if (showAutoBrightness) {
                         Box(
                             modifier = Modifier
-                                .size(26.dp)
-                                .clip(CircleShape)
+                                .size(sliderHeight)
+                                .clip(if (brightnessShape == 2) RoundedCornerShape(8.dp) else CircleShape)
                                 .background(colors.primaryContainer),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -752,11 +948,107 @@ private fun QsPanelLivePreviewCard(
                                 imageVector = Icons.Rounded.BrightnessAuto,
                                 contentDescription = null,
                                 tint = colors.onPrimaryContainer,
-                                modifier = Modifier.size(14.dp),
+                                modifier = Modifier.size(if (sliderThickness == 1) 11.dp else 14.dp),
                             )
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VolumePanelPreviewBox(
+    isHorizontal: Boolean,
+    onLeft: Boolean,
+) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(92.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        colors.secondaryContainer.copy(alpha = 0.45f),
+                        colors.primaryContainer.copy(alpha = 0.35f),
+                    ),
+                ),
+            )
+            .border(1.dp, colors.outlineVariant.copy(alpha = 0.25f), RoundedCornerShape(18.dp))
+            .padding(12.dp),
+    ) {
+        if (isHorizontal) {
+            Row(
+                modifier = Modifier
+                    .align(if (onLeft) Alignment.TopStart else Alignment.TopEnd)
+                    .width(196.dp)
+                    .height(34.dp)
+                    .clip(RoundedCornerShape(17.dp))
+                    .background(colors.surfaceContainer.copy(alpha = 0.94f))
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.VolumeUp,
+                    contentDescription = null,
+                    tint = colors.primary,
+                    modifier = Modifier.size(16.dp),
+                )
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(10.dp)
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(colors.surfaceBright),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.65f)
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(5.dp))
+                            .background(colors.primary),
+                    )
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .align(if (onLeft) Alignment.CenterStart else Alignment.CenterEnd)
+                    .width(34.dp)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(17.dp))
+                    .background(colors.surfaceContainer.copy(alpha = 0.94f))
+                    .padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(10.dp)
+                        .weight(1f)
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(colors.surfaceBright),
+                    contentAlignment = Alignment.BottomCenter,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .fillMaxHeight(0.65f)
+                            .clip(RoundedCornerShape(5.dp))
+                            .background(colors.primary),
+                    )
+                }
+                Spacer(modifier = Modifier.height(4.dp))
+                Icon(
+                    imageVector = Icons.Rounded.VolumeUp,
+                    contentDescription = null,
+                    tint = colors.primary,
+                    modifier = Modifier.size(14.dp),
+                )
             }
         }
     }

@@ -981,4 +981,53 @@
     <string name="df_blur_headsup_intensity_title">Heads-up blur intensity</string>
     <string name="df_blur_volume_intensity_title">Volume panel blur intensity</string>
     <string name="df_blur_volume_zero_note">At 0%, volume panel blur is disabled over apps and games</string>
+
+    <!-- QS Sliders & Volume Panel Style -->
+    <string name="df_qs_section_sliders">QS Sliders</string>
+    <string name="df_qs_slider_thickness_title">Slider thickness</string>
+    <string name="df_qs_slider_thickness_thin">Thin</string>
+    <string name="df_qs_slider_thickness_normal">Normal</string>
+    <string name="df_qs_slider_thickness_thick">Thick</string>
+    <string name="df_qs_slider_thumb_title">Thumb style</string>
+    <string name="df_qs_slider_thumb_bar">Bar</string>
+    <string name="df_qs_slider_thumb_circle">Circle</string>
+    <string name="df_qs_slider_thumb_pill">Pill</string>
+    <string name="df_qs_slider_thumb_hidden">Hidden</string>
+    <string name="df_volume_panel_section">Volume Panel</string>
+    <string name="df_volume_panel_style_title">Panel layout</string>
+    <string name="df_volume_panel_vertical">Vertical</string>
+    <string name="df_volume_panel_horizontal">Horizontal</string>
+    <string name="df_volume_panel_left_title">Show on left side</string>
+    <string name="df_volume_panel_left_summary">Place the volume dialog on the left edge instead of the right</string>
+
+    <!-- System Animation Presets -->
+    <string name="df_anim_title">System animations</string>
+    <string name="df_anim_summary">Window and app transition curves matching ZeroLauncher</string>
+    <string name="df_anim_section_presets">Transition Profiles</string>
+    <string name="df_anim_preview_title">Transition curve preview</string>
+    <string name="df_anim_replay">Replay</string>
+    <string name="df_anim_info_title">Applies system-wide</string>
+    <string name="df_anim_info_summary">Reshapes activity and task transitions across apps while respecting Developer Options animation scale.</string>
+    <string name="df_anim_preset_default">Default</string>
+    <string name="df_anim_preset_default_summary">Stock AOSP transition timing and curves</string>
+    <string name="df_anim_preset_coloros">ColorOS</string>
+    <string name="df_anim_preset_coloros_summary">Snappy launch with crisp deceleration (440 ms)</string>
+    <string name="df_anim_preset_ios">iOS</string>
+    <string name="df_anim_preset_ios_summary">Smooth exponential settle with soft landing (480 ms)</string>
+    <string name="df_anim_preset_hyperos">HyperOS</string>
+    <string name="df_anim_preset_hyperos_summary">Fast initial burst with gentle trailing glide (390 ms)</string>
+    <string name="df_anim_preset_oneui">One UI</string>
+    <string name="df_anim_preset_oneui_summary">Measured start accelerating into a swift finish (460 ms)</string>
+    <string name="df_anim_preset_turbo">Turbo</string>
+    <string name="df_anim_preset_turbo_summary">Ultra-fast responsive transitions with minimal delay (280 ms)</string>
+
+    <!-- Heads-up Corner Radius & In-Game Edge Light -->
+    <string name="df_headsup_section_appearance">Appearance</string>
+    <string name="df_headsup_corner_radius_title">Corner radius</string>
+    <string name="df_headsup_corner_radius_default">Default</string>
+    <string name="df_headsup_corner_radius_dp">%1$d dp</string>
+    <string name="df_headsup_preview_title">New message</string>
+    <string name="df_headsup_preview_body">Heads-up pop-up corner preview</string>
+    <string name="edge_light_in_game_title">Edge lighting in games</string>
+    <string name="edge_light_in_game_summary">Replace heads-up banners with an edge glow while playing games</string>
 </resources>

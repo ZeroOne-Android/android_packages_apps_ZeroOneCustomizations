@@ -8,6 +8,7 @@ package org.derpfest.customizations.compose.data
 import android.content.Context
 import android.view.CrossWindowBlurListeners.CROSS_WINDOW_BLUR_SUPPORTED
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.DashboardCustomize
@@ -21,9 +22,11 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SmartButton
+import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.android.settings.R
 import org.derpfest.customizations.utils.DeviceUtils
@@ -63,6 +66,10 @@ object DerpFestSearchIndex {
     val TARGET_GRADIENTS = DerpFestTarget.Fragment(
         "org.derpfest.customizations.fragment.GradientSettings",
         R.string.gradients_title,
+    )
+    val TARGET_ANIMATIONS = DerpFestTarget.Fragment(
+        "org.derpfest.customizations.fragment.SystemAnimationSettings",
+        R.string.df_anim_title,
     )
     val TARGET_STATUS_BAR = DerpFestTarget.Activity(
         PARTS_PKG,
@@ -324,6 +331,14 @@ object DerpFestSearchIndex {
             Icons.Rounded.DashboardCustomize, s(R.string.qs_show_lunar_calendar_summary), "date calendar")
         add(TARGET_QS, qsCat, qsBright, s(R.string.qs_brightness_slider_shape_title),
             Icons.Rounded.DashboardCustomize, null, "slider shape circle rounded square")
+        add(TARGET_QS, qsCat, qsBright, s(R.string.df_qs_slider_thickness_title),
+            Icons.Rounded.DashboardCustomize, null, "qs slider thin thick height brightness volume")
+        add(TARGET_QS, qsCat, qsBright, s(R.string.df_qs_slider_thumb_title),
+            Icons.Rounded.DashboardCustomize, null, "qs slider thumb bar circle pill hidden handle")
+        add(TARGET_QS, qsCat, s(R.string.df_volume_panel_section), s(R.string.df_volume_panel_style_title),
+            Icons.Rounded.VolumeUp, null, "volume panel vertical horizontal top side layout")
+        add(TARGET_QS, qsCat, s(R.string.df_volume_panel_section), s(R.string.df_volume_panel_left_title),
+            Icons.Rounded.VolumeUp, s(R.string.df_volume_panel_left_summary), "volume left right side")
         add(TARGET_QS, qsCat, qsBright, s(R.string.qs_brightness_use_new_tint_title),
             Icons.Rounded.DashboardCustomize, s(R.string.qs_brightness_use_new_tint_summary), "slider tint")
         add(TARGET_QS, qsCat, qsBright, s(R.string.qs_show_auto_brightness_title),
@@ -340,12 +355,21 @@ object DerpFestSearchIndex {
         add(TARGET_QS, qsCat, qsFooter, s(R.string.qs_show_power_menu_icon_title),
             Icons.Rounded.DashboardCustomize, s(R.string.qs_show_power_menu_icon_summary), "footer power")
 
+        // --- System Animations ---
+        val animCat = s(R.string.df_anim_title)
+        add(TARGET_ANIMATIONS, animCat, s(R.string.df_anim_section_presets), s(R.string.df_anim_title),
+            Icons.Rounded.Animation, s(R.string.df_anim_summary),
+            "animation transition preset curve zerolauncher coloros ios hyperos oneui turbo speed")
+
         // --- Notifications, Heads-Up, Edge Lighting ---
         val notifCat = s(R.string.notifications_title)
         add(TARGET_HEADS_UP, notifCat, s(R.string.heads_up_notifications_title),
             s(R.string.heads_up_notifications_title), Icons.Rounded.Notifications,
             s(R.string.heads_up_notifications_summary),
             "pop up peek timeout snooze less boring stoplist blacklist")
+        add(TARGET_HEADS_UP, notifCat, s(R.string.df_headsup_section_appearance),
+            s(R.string.df_headsup_corner_radius_title), Icons.Rounded.Notifications, null,
+            "heads up corner radius roundness pill card shape")
         add(TARGET_NOTIFICATIONS, notifCat, generalSec,
             s(R.string.compact_heads_up_notifications_enabled_title), Icons.Rounded.Notifications,
             s(R.string.compact_heads_up_notifications_enabled_summary), "compact heads up mini")
@@ -355,6 +379,10 @@ object DerpFestSearchIndex {
         add(TARGET_EDGE_LIGHT, notifCat, s(R.string.edge_light_category_title),
             s(R.string.edge_light_title), Icons.Rounded.AutoAwesome, s(R.string.edge_light_summary),
             "edge light glow ambient pulse stroke width color breathing wave sparkle chase comet")
+        add(TARGET_EDGE_LIGHT, notifCat, s(R.string.edge_light_category_title),
+            s(R.string.edge_light_in_game_title), Icons.Rounded.SportsEsports,
+            s(R.string.edge_light_in_game_summary),
+            "edge light game gaming heads up suppress replace glow")
 
         // --- Buttons & Gestures (DerpFestParts) ---
         val buttonsCat = s(R.string.buttons_title)
