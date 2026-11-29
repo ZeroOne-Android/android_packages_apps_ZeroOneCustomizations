@@ -53,7 +53,7 @@ open class ZeroOneCardPreference @JvmOverloads constructor(
         
         if (attrs != null) {
             val a = context.obtainStyledAttributes(attrs, R.styleable.ZeroOneCardPreference)
-            cornerTypeString = a.getString(R.styleable.DerpFestCardPreference_cornerType)
+            cornerTypeString = a.getString(R.styleable.ZeroOneCardPreference_cornerType)
             a.recycle()
         }
         

@@ -37,7 +37,7 @@ open class ZeroOneCardSwitchPreference(
         }
         
         val a = context.obtainStyledAttributes(attrs, R.styleable.ZeroOneCardPreference)
-        cornerTypeString = a.getString(R.styleable.DerpFestCardPreference_cornerType)
+        cornerTypeString = a.getString(R.styleable.ZeroOneCardPreference_cornerType)
         a.recycle()
         
         layoutResource = R.layout.derpfest_card_preference
