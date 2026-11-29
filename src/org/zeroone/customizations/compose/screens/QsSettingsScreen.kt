@@ -40,6 +40,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Animation
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bluetooth
+import androidx.compose.material.icons.rounded.Gradient
+import androidx.compose.material.icons.rounded.Contrast
+import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.BrightnessHigh
 import androidx.compose.material.icons.rounded.CalendarMonth
@@ -108,6 +111,7 @@ import lineageos.providers.LineageSettings
 import org.zeroone.customizations.ZeroOneEasterEggPrefs
 import org.zeroone.customizations.compose.components.ChoiceDialogRow
 import org.zeroone.customizations.compose.components.ChoiceItem
+import org.zeroone.customizations.compose.components.ChoiceList
 import org.zeroone.customizations.compose.components.CompactChoiceGrid
 import org.zeroone.customizations.compose.components.Haptic
 import org.zeroone.customizations.compose.components.InfoBannerCard
@@ -151,6 +155,7 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
     }
 
     var panelStyle by remember { mutableIntStateOf(getSecInt(KEY_QS_PANEL_STYLE, 0)) }
+    var tileStyle by remember { mutableIntStateOf(getSecInt(KEY_QS_TILE_STYLE, 0)) }
     var dualShade by remember { mutableStateOf(QsShadePanels.isDualShadeEnabled(context)) }
     var tileShape by remember { mutableIntStateOf(getSysInt(KEY_QS_TILE_SHAPE, 0)) }
     var tileAnimStyle by remember { mutableIntStateOf(getSecInt(KEY_QS_TILE_ANIM_STYLE, 0)) }
@@ -217,6 +222,7 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
         val lifecycleObserver = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 panelStyle = getSecInt(KEY_QS_PANEL_STYLE, 0)
+                tileStyle = getSecInt(KEY_QS_TILE_STYLE, 0)
                 dualShade = QsShadePanels.isDualShadeEnabled(context)
                 easterEggUnlocked = ZeroOneEasterEggPrefs.isAboutLogoEasterEggFinished(context)
             }
@@ -240,6 +246,27 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
         )
         tileShapeEntries.mapIndexed { index, title ->
             ChoiceItem(value = index, title = title, icon = icons.getOrElse(index) { Icons.Rounded.Category })
+        }
+    }
+
+    val tileStyleEntries = stringArrayResource(R.array.zeroone_qs_tile_style_entries)
+    val tileStyleSummaries = stringArrayResource(R.array.zeroone_qs_tile_style_summaries)
+    val tileStyleChoices = remember(tileStyleEntries, tileStyleSummaries) {
+        val icons = listOf(
+            Icons.Rounded.AutoAwesome,
+            Icons.Rounded.BlurOn,
+            Icons.Rounded.CropSquare,
+            Icons.Rounded.Gradient,
+            Icons.Rounded.Contrast,
+            Icons.Rounded.Palette,
+        )
+        tileStyleEntries.mapIndexed { index, title ->
+            ChoiceItem(
+                value = index,
+                title = title,
+                summary = tileStyleSummaries.getOrNull(index),
+                icon = icons.getOrElse(index) { Icons.Rounded.Category },
+            )
         }
     }
 
@@ -339,6 +366,22 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                     onSelect = { style ->
                         panelStyle = style
                         putSecInt(KEY_QS_PANEL_STYLE, style)
+                    },
+                )
+
+                Text(
+                    text = stringResource(R.string.zeroone_qs_tile_style_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+                )
+                ChoiceList(
+                    choices = tileStyleChoices,
+                    selected = tileStyle,
+                    onSelect = { value ->
+                        tileStyle = value
+                        putSecInt(KEY_QS_TILE_STYLE, value)
                     },
                 )
 
@@ -1194,6 +1237,8 @@ private fun QsIconShapePickerDialog(
 }
 
 private const val KEY_QS_PANEL_STYLE = "qs_panel_style"
+/** Read by SystemUI's QSTileStyles: 0 default, 1 glass, 2 outline, 3 aurora, 4 mono, 5 pastel. */
+private const val KEY_QS_TILE_STYLE = "zeroone_qs_tile_style"
 private const val KEY_QS_TILE_SHAPE = "qs_tile_shape"
 private const val KEY_QS_TILE_ANIM_STYLE = "qs_tile_animation_style"
 private const val KEY_QS_BOUNCY_MOTION = "qs_bouncy_motion_mechanics"

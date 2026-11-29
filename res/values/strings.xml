@@ -1030,4 +1030,19 @@
     <string name="df_headsup_preview_body">Heads-up pop-up corner preview</string>
     <string name="edge_light_in_game_title">Edge lighting in games</string>
     <string name="edge_light_in_game_summary">Replace heads-up banners with an edge glow while playing games</string>
+
+    <!-- ZeroOne QS tile style (Settings.Secure zeroone_qs_tile_style; SystemUI QSTileStyles) -->
+    <string name="zeroone_qs_tile_style_title">Tile style</string>
+    <string name="zeroone_qs_tile_style_default">Expressive</string>
+    <string name="zeroone_qs_tile_style_default_summary">Material You tiles with your gradient settings</string>
+    <string name="zeroone_qs_tile_style_glass">Glass</string>
+    <string name="zeroone_qs_tile_style_glass_summary">Frosted, see-through tiles with a glossy rim, like ColorOS</string>
+    <string name="zeroone_qs_tile_style_outline">Outline</string>
+    <string name="zeroone_qs_tile_style_outline_summary">Minimal line tiles that light up in your accent color</string>
+    <string name="zeroone_qs_tile_style_aurora">Aurora</string>
+    <string name="zeroone_qs_tile_style_aurora_summary">Active tiles glow with a diagonal accent gradient</string>
+    <string name="zeroone_qs_tile_style_mono">Mono</string>
+    <string name="zeroone_qs_tile_style_mono_summary">High-contrast monochrome, active tiles inverted</string>
+    <string name="zeroone_qs_tile_style_pastel">Pastel</string>
+    <string name="zeroone_qs_tile_style_pastel_summary">Soft tonal tiles from your wallpaper colors</string>
 </resources>
