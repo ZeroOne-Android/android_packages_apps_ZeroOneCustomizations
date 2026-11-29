@@ -220,7 +220,7 @@
             android:title="@string/dynamic_bar_guide_title"
             android:summary="@string/dynamic_bar_guide_chip"
             android:icon="@drawable/ic_dynamic_bar_touch_app"
-            android:fragment="org.derpfest.customizations.fragment.statusbar.DynamicBarGuide" />
+            android:fragment="org.zeroone.customizations.fragment.statusbar.DynamicBarGuide" />
     </PreferenceCategory>
 
     <PreferenceCategory android:key="dynamic_bar_footer_category">

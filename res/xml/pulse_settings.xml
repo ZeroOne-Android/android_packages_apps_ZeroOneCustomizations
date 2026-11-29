@@ -58,7 +58,7 @@
         android:defaultValue="lavalamp"
         android:dependency="lockscreen_pulse_enabled" />
 
-    <org.derpfest.customizations.widget.HsvColorPickerSecurePreference
+    <org.zeroone.customizations.widget.HsvColorPickerSecurePreference
         android:key="pulse_custom_color"
         android:title="@string/custom_color"
         android:defaultValue="0xFFFFFFFF"

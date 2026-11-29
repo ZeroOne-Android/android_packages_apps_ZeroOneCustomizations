@@ -18,7 +18,7 @@
             android:summary="@string/pi_spoof_summary"
             android:defaultValue="true" />
 
-        <org.derpfest.customizations.preference.ActiveFingerprintPreference
+        <org.zeroone.customizations.preference.ActiveFingerprintPreference
             android:key="pif_active"
             android:title="@string/pif_active_title"
             android:selectable="false"
@@ -37,7 +37,7 @@
     <PreferenceCategory
         android:title="@string/spoofing_attestation_category_title">
 
-        <org.derpfest.customizations.preference.KeyboxDataPreference
+        <org.zeroone.customizations.preference.KeyboxDataPreference
             android:key="keybox_data_setting"
             android:title="@string/keybox_data_title"/>
 
@@ -50,9 +50,9 @@
             android:key="keybox_excluded_apps"
             android:title="@string/keybox_excluded_apps_title"
             android:summary="@string/keybox_excluded_apps_summary"
-            android:fragment="org.derpfest.customizations.fragment.KeyboxExcludedAppsSettings" />
+            android:fragment="org.zeroone.customizations.fragment.KeyboxExcludedAppsSettings" />
 
-        <org.derpfest.customizations.preference.PifDataPreference
+        <org.zeroone.customizations.preference.PifDataPreference
             android:key="pif_data_setting"
             android:title="@string/pif_data_title"/>
 
@@ -72,7 +72,7 @@
             android:key="user_selectable_app_spoofing"
             android:title="@string/user_selectable_app_spoofing_title"
             android:summary="@string/user_selectable_app_spoofing_summary"
-            android:fragment="org.derpfest.customizations.fragment.UserSelectedAppSpoofSettings" />
+            android:fragment="org.zeroone.customizations.fragment.UserSelectedAppSpoofSettings" />
 
     </PreferenceCategory>
 
@@ -84,7 +84,7 @@
             android:key="advanced_app_spoof"
             android:title="@string/advanced_app_spoof_title"
             android:summary="@string/advanced_app_spoof_summary"
-            android:fragment="org.derpfest.customizations.fragment.AdvancedAppSpoofSettings" />
+            android:fragment="org.zeroone.customizations.fragment.AdvancedAppSpoofSettings" />
 
     </PreferenceCategory>
 

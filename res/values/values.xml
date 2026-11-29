@@ -171,7 +171,7 @@
     </style>
     <style name="DerpFest.Preferences"/>
     <style name="DerpFest.Preferences.EditTextPreference" parent="Widget.AppCompat.EditText"/>
-    <declare-styleable name="DerpFestCardPreference">
+    <declare-styleable name="ZeroOneCardPreference">
         <attr format="string" name="cornerType"/>
     </declare-styleable>
 </resources>

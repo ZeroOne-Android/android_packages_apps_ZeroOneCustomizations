@@ -22,7 +22,7 @@
         android:key="general_category"
         android:title="@string/general_category_title" >
 
-        <org.derpfest.customizations.preference.QsPanelStylePreference
+        <org.zeroone.customizations.preference.QsPanelStylePreference
             android:key="qs_panel_style"
             android:title="@string/qs_panel_style_title"
             android:summary="@string/qs_panel_style_summary"
@@ -58,7 +58,7 @@
                 android:key="qs_layout_settings"
                 android:title="@string/qs_layout_settings_title"
                 android:summary="@string/qs_layout_category_summary"
-                android:fragment="org.derpfest.customizations.fragment.QsLayoutSettings" />
+                android:fragment="org.zeroone.customizations.fragment.QsLayoutSettings" />
 
         </PreferenceCategory>
 
@@ -69,7 +69,7 @@
             android:defaultValue="false"
             app:isPreferenceVisible="false" />
 
-        <org.derpfest.customizations.preference.QsTileIconShapePreference
+        <org.zeroone.customizations.preference.QsTileIconShapePreference
             android:key="qs_tile_icon_shape"
             android:title="@string/qs_tile_icon_shape_title"
             android:summary="%s"
@@ -84,7 +84,7 @@
                 android:key="qs_classic_layout_settings"
                 android:title="@string/qs_layout_settings_title"
                 android:summary="@string/qs_layout_settings_summary"
-                android:fragment="org.derpfest.customizations.fragment.QsClassicLayoutSettings" />
+                android:fragment="org.zeroone.customizations.fragment.QsClassicLayoutSettings" />
 
         </PreferenceCategory>
 
@@ -147,7 +147,7 @@
             android:key="qs_header_image"
             android:title="@string/qs_header_image_title"
             android:summary="@string/qs_header_image_summary"
-            android:fragment="org.derpfest.customizations.fragment.QsHeaderImageSettings" />
+            android:fragment="org.zeroone.customizations.fragment.QsHeaderImageSettings" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -102,7 +102,7 @@
             android:key="media_art_settings"
             android:title="@string/ls_media_art_title"
             android:summary="@string/ls_media_art_summary"
-            android:fragment="org.derpfest.customizations.fragment.MediaArtSettings" />
+            android:fragment="org.zeroone.customizations.fragment.MediaArtSettings" />
 
     </PreferenceCategory>
 
@@ -114,7 +114,7 @@
             android:key="pulse_settings"
             android:title="@string/pulse_settings_title"
             android:summary="@string/pulse_settings_summary"
-            android:fragment="org.derpfest.customizations.fragment.PulseSettings" />
+            android:fragment="org.zeroone.customizations.fragment.PulseSettings" />
     </PreferenceCategory>
 
 </PreferenceScreen>

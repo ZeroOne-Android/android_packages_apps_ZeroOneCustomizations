@@ -9,21 +9,21 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/customisation_settings_title" >
 
-    <org.derpfest.customizations.preference.DarkModeCardPreference
+    <org.zeroone.customizations.preference.DarkModeCardPreference
         android:key="dark_ui_mode"
         android:title="@string/dark_ui_mode" />
 
-    <org.derpfest.customizations.preference.SystemThemePreference />
+    <org.zeroone.customizations.preference.SystemThemePreference />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="fonts"
         app:title="@string/fonts_title"
         app:summary="@string/fonts_summary"
         app:icon="@drawable/ic_font_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.Fonts"
+        app:fragment="org.zeroone.customizations.fragment.Fonts"
         app:cornerType="top" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="status_bar"
         app:title="@string/statusbar_title"
         app:summary="@string/statusbar_summary"
@@ -34,9 +34,9 @@
             android:action="android.intent.action.MAIN"
             android:targetPackage="org.lineageos.lineageparts"
             android:targetClass="org.lineageos.lineageparts.statusbar.StatusBarSettings" />
-    </org.derpfest.ui.preference.DerpFestCardPreference>
+    </org.zeroone.ui.preference.ZeroOneCardPreference>
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="lyrics"
         app:title="@string/lyrics_title"
         app:summary="@string/lyrics_summary"
@@ -47,41 +47,41 @@
             android:action="android.intent.action.MAIN"
             android:targetPackage="org.lineageos.lineageparts"
             android:targetClass="org.lineageos.lineageparts.statusbar.StatusbarLyricSettings" />
-    </org.derpfest.ui.preference.DerpFestCardPreference>
+    </org.zeroone.ui.preference.ZeroOneCardPreference>
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="live_status"
         app:title="@string/live_status_title"
         app:summary="@string/live_status_summary"
         app:icon="@drawable/ic_live_status_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.LiveStatus"
+        app:fragment="org.zeroone.customizations.fragment.LiveStatus"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="qs"
         app:title="@string/qs_title"
         app:summary="@string/qs_summary"
         app:icon="@drawable/ic_qs_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.QS"
+        app:fragment="org.zeroone.customizations.fragment.QS"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="gradients"
         app:title="@string/gradients_title"
         app:summary="@string/gradients_summary"
         app:icon="@drawable/ic_gradient_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.GradientSettings"
+        app:fragment="org.zeroone.customizations.fragment.GradientSettings"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="notifications"
         app:title="@string/notifications_title"
         app:summary="@string/notifications_summary"
         app:icon="@drawable/ic_notifications_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.Notifications"
+        app:fragment="org.zeroone.customizations.fragment.Notifications"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="buttons"
         app:title="@string/buttons_title"
         app:summary="@string/buttons_summary"
@@ -92,46 +92,46 @@
             android:action="android.intent.action.MAIN"
             android:targetPackage="org.lineageos.lineageparts"
             android:targetClass="org.lineageos.lineageparts.input.ButtonSettings" />
-    </org.derpfest.ui.preference.DerpFestCardPreference>
+    </org.zeroone.ui.preference.ZeroOneCardPreference>
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="lockscreen"
         app:title="@string/lockscreen_title"
         app:summary="@string/lockscreen_summary"
         app:icon="@drawable/ic_lockscreen_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.Lockscreen"
+        app:fragment="org.zeroone.customizations.fragment.Lockscreen"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="spoofing"
         app:title="@string/spoofing_title"
         app:summary="@string/spoofing_summary"
         app:icon="@drawable/ic_spoofing_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.Spoofing"
+        app:fragment="org.zeroone.customizations.fragment.Spoofing"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="obscura"
         app:title="@string/obscura_title"
         app:summary="@string/obscura_summary"
         app:icon="@drawable/ic_obscura_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.ObscuraAppSettings"
+        app:fragment="org.zeroone.customizations.fragment.ObscuraAppSettings"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="misc"
         app:title="@string/misc_title"
         app:summary="@string/misc_summary"
         app:icon="@drawable/ic_misc_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.Misc"
+        app:fragment="org.zeroone.customizations.fragment.Misc"
         app:cornerType="none" />
 
-    <org.derpfest.ui.preference.DerpFestCardPreference
+    <org.zeroone.ui.preference.ZeroOneCardPreference
         app:key="about"
         app:title="@string/about_title"
         app:summary="@string/about_summary"
         app:icon="@drawable/ic_info_category_expressive"
-        app:fragment="org.derpfest.customizations.fragment.About"
+        app:fragment="org.zeroone.customizations.fragment.About"
         app:cornerType="bottom" />
 
 </PreferenceScreen>

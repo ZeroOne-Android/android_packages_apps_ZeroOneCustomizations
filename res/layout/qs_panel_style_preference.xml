@@ -18,7 +18,7 @@
         android:background="@drawable/qs_panel_style_preview_clip"
         android:clipToOutline="true">
 
-        <org.derpfest.customizations.preference.QsPanelStyleBlurBackground
+        <org.zeroone.customizations.preference.QsPanelStyleBlurBackground
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop" />
@@ -38,7 +38,7 @@
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
-            <org.derpfest.customizations.preference.QsPanelStylePreviewView
+            <org.zeroone.customizations.preference.QsPanelStylePreviewView
                 android:id="@+id/qs_panel_style_preview"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/qs_panel_style_preview_height"
@@ -84,7 +84,7 @@
             android:textAppearance="@style/TextAppearance.SettingsLib.PreferenceSummary"
             android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
 
-        <org.derpfest.customizations.preference.QsPanelStyleSegmentedToolbar
+        <org.zeroone.customizations.preference.QsPanelStyleSegmentedToolbar
             android:id="@+id/qs_style_toolbar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -171,6 +171,6 @@
                         android:textColor="@color/qs_panel_style_button_content" />
                 </LinearLayout>
             </FrameLayout>
-        </org.derpfest.customizations.preference.QsPanelStyleSegmentedToolbar>
+        </org.zeroone.customizations.preference.QsPanelStyleSegmentedToolbar>
     </LinearLayout>
 </LinearLayout>

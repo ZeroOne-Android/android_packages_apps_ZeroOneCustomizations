@@ -50,12 +50,12 @@
         android:title="@string/heads_up_stoplist_title"
         android:summary="@string/heads_up_stoplist_summary"
         android:dependency="heads_up_notifications_enabled"
-        android:fragment="org.derpfest.customizations.fragment.HeadsUpStoplistSettings" />
+        android:fragment="org.zeroone.customizations.fragment.HeadsUpStoplistSettings" />
 
     <Preference
         android:key="heads_up_blacklist"
         android:title="@string/heads_up_blacklist_title"
         android:summary="@string/heads_up_blacklist_summary"
         android:dependency="heads_up_notifications_enabled"
-        android:fragment="org.derpfest.customizations.fragment.HeadsUpBlacklistSettings" />
+        android:fragment="org.zeroone.customizations.fragment.HeadsUpBlacklistSettings" />
 </PreferenceScreen>
