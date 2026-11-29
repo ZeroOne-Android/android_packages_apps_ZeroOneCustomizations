@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RadioButtonChecked
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SmartButton
 import androidx.compose.material.icons.rounded.SportsEsports
@@ -70,6 +71,10 @@ object ZeroOneSearchIndex {
     val TARGET_ANIMATIONS = ZeroOneTarget.Fragment(
         "org.zeroone.customizations.fragment.SystemAnimationSettings",
         R.string.df_anim_title,
+    )
+    val TARGET_BOOT_ANIMATION = ZeroOneTarget.Fragment(
+        "org.zeroone.customizations.fragment.BootAnimationSettings",
+        R.string.zeroone_bootanim_title,
     )
     val TARGET_STATUS_BAR = ZeroOneTarget.Activity(
         PARTS_PKG,
@@ -360,6 +365,12 @@ object ZeroOneSearchIndex {
         add(TARGET_ANIMATIONS, animCat, s(R.string.df_anim_section_presets), s(R.string.df_anim_title),
             Icons.Rounded.Animation, s(R.string.df_anim_summary),
             "animation transition preset curve zerolauncher coloros ios hyperos oneui turbo speed")
+
+        // --- Boot animation ---
+        val bootCat = s(R.string.zeroone_bootanim_title)
+        add(TARGET_BOOT_ANIMATION, bootCat, s(R.string.zeroone_bootanim_section_styles), bootCat,
+            Icons.Rounded.RestartAlt, s(R.string.zeroone_bootanim_summary),
+            "boot animation bootanimation startup splash pulse orbit binary")
 
         // --- Notifications, Heads-Up, Edge Lighting ---
         val notifCat = s(R.string.notifications_title)

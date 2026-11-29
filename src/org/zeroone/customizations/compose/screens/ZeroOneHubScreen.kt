@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RadioButtonChecked
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SmartButton
@@ -299,6 +300,13 @@ fun ZeroOneHubScreen(modifier: Modifier = Modifier) {
                     icon = Icons.Rounded.Animation,
                     badgeText = state.animationPresetLabel,
                     onClick = { openTarget(ZeroOneSearchIndex.TARGET_ANIMATIONS) },
+                )
+                NavRow(
+                    title = stringResource(R.string.zeroone_bootanim_title),
+                    summary = stringResource(R.string.zeroone_bootanim_summary),
+                    icon = Icons.Rounded.RestartAlt,
+                    badgeText = state.bootAnimationLabel,
+                    onClick = { openTarget(ZeroOneSearchIndex.TARGET_BOOT_ANIMATION) },
                 )
             }
 

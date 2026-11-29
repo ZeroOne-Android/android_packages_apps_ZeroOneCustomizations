@@ -39,9 +39,10 @@ import com.android.settings.R
 import com.android.settings.core.SubSettingLauncher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import org.zeroone.customizations.compose.screens.readBootAnimationStyle
 import org.zeroone.customizations.font.CustomFontController
 import org.zeroone.customizations.utils.DeviceUtils
-import org.json.JSONObject
 
 /** Destination opened when tapping a hub category or search result. */
 sealed interface ZeroOneTarget {
@@ -118,6 +119,8 @@ class ZeroOneHubState(private val context: Context) {
         private set
     var animationPresetLabel by mutableStateOf(readAnimationPresetLabel())
         private set
+    var bootAnimationLabel by mutableStateOf(readBootAnimationLabel())
+        private set
     var activeFontName by mutableStateOf<String?>(null)
         internal set
 
@@ -132,7 +135,11 @@ class ZeroOneHubState(private val context: Context) {
         qsPanelCircular = readQsPanelCircular()
         monetStyleLabel = readMonetStyleLabel()
         animationPresetLabel = readAnimationPresetLabel()
+        bootAnimationLabel = readBootAnimationLabel()
     }
+
+    private fun readBootAnimationLabel(): String =
+        context.getString(readBootAnimationStyle().titleRes)
 
     fun updateDarkMode(enabled: Boolean) {
         if (powerSaveMode) return

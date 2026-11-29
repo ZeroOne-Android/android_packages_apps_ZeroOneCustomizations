@@ -1045,4 +1045,23 @@
     <string name="zeroone_qs_tile_style_mono_summary">High-contrast monochrome, active tiles inverted</string>
     <string name="zeroone_qs_tile_style_pastel">Pastel</string>
     <string name="zeroone_qs_tile_style_pastel_summary">Soft tonal tiles from your wallpaper colors</string>
+
+    <!-- Boot animation -->
+    <string name="zeroone_bootanim_title">Boot animation</string>
+    <string name="zeroone_bootanim_summary">The animation played while your phone starts</string>
+    <string name="zeroone_bootanim_section_styles">Styles</string>
+    <string name="zeroone_bootanim_preview_title">Preview in your colors</string>
+    <string name="zeroone_bootanim_preview_unavailable">Preview unavailable</string>
+    <string name="zeroone_bootanim_replay">Replay</string>
+    <string name="zeroone_bootanim_info_title">Plays on the next boot</string>
+    <string name="zeroone_bootanim_info_summary">Every style takes its colors from your wallpaper and switches to a dark version with the dark theme.</string>
+    <string name="zeroone_bootanim_save_failed">Couldn\'t change the boot animation</string>
+    <string name="zeroone_bootanim_style_default">ZeroOne</string>
+    <string name="zeroone_bootanim_style_default_summary">The 0 draws itself and splits into the 1, with an orbiting glow</string>
+    <string name="zeroone_bootanim_style_pulse">Pulse</string>
+    <string name="zeroone_bootanim_style_pulse_summary">A single spark ignites, ripples out and keeps a heartbeat</string>
+    <string name="zeroone_bootanim_style_orbit">Orbit</string>
+    <string name="zeroone_bootanim_style_orbit_summary">Two comets circle each other, trace the 0 and land as the dot</string>
+    <string name="zeroone_bootanim_style_binary">Binary</string>
+    <string name="zeroone_bootanim_style_binary_summary">A field of zeros and ones lights up and a scan flips bits as it boots</string>
 </resources>
