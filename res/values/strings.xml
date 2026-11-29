@@ -593,10 +593,10 @@
     <string name="about_site_summary">Upstream: DerpFest.org</string>
     <string name="about_site_link" translatable="false">https://derpfest.org/</string>
     <string name="about_tg_title">Telegram Group</string>
-    <string name="about_tg_summary">Official, Global Telegram Group</string>
+    <string name="about_tg_summary">Upstream DerpFest Telegram group</string>
     <string name="about_tg_link" translatable="false">https://t.me/DerpFestAOSP</string>
     <string name="about_wall_title">Wallpapers</string>
-    <string name="about_wall_summary">Community made telegram wallpapers channel</string>
+    <string name="about_wall_summary">Upstream DerpFest community wallpapers channel</string>
     <string name="about_wall_link" translatable="false">https://t.me/DerpFestWalls</string>
     <string name="about_git_title">ROM Source Code</string>
     <string name="about_git_summary">View ZeroOne source on GitHub</string>
@@ -618,8 +618,8 @@
 
     <!-- About - Easter Egg -->
     <plurals name="show_derped_countdown">
-        <item quantity="one">You are now <xliff:g id="derp_count">%1$d</xliff:g> step away from being derp\'d.</item>
-        <item quantity="other">You are now <xliff:g id="derp_count">%1$d</xliff:g> steps away from being derp\'d.</item>
+        <item quantity="one">You are now <xliff:g id="derp_count">%1$d</xliff:g> step away from going full ZeroOne.</item>
+        <item quantity="other">You are now <xliff:g id="derp_count">%1$d</xliff:g> steps away from going full ZeroOne.</item>
     </plurals>
     <string name="about_easter_egg_unlock_bonus">You unlocked another useless feature.</string>
     <string name="about_easter_egg_title" translatable="false">BOOYAH!</string>

@@ -7,7 +7,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- App name -->
-    <string name="customisation_settings_title">DerpFest 自訂設定</string>
+    <string name="customisation_settings_title">ZeroOne 自訂設定</string>
 
     <!-- Home page -->
     <string name="monet_settings">Monet 設定</string>
@@ -475,7 +475,7 @@
 
     <!-- About -->
     <string name="about_title">關於</string>
-    <string name="about_summary">關於 DerpFest 與實用連結</string>
+    <string name="about_summary">關於 ZeroOne 與實用連結</string>
     <string name="no_browser">請選擇預設瀏覽器</string>
     <string name="about_team_category">我們的團隊</string>
     <string name="about_external_category">外部連結</string>
@@ -487,19 +487,14 @@
     <string name="about_qa_git" translatable="false">https://github.com/fryevia</string>
     <string name="about_site_title">網站</string>
     <string name="about_site_summary">造訪 DerpFest.org</string>
-    <string name="about_site_link" translatable="false">https://derpfest.org/</string>
     <string name="about_tg_title">Telegram 群組</string>
     <string name="about_tg_summary">官方全球 Telegram 群組</string>
-    <string name="about_tg_link" translatable="false">https://t.me/DerpFestAOSP</string>
     <string name="about_wall_title">桌布</string>
     <string name="about_wall_summary">社群製作的 Telegram 桌布頻道</string>
-    <string name="about_wall_link" translatable="false">https://t.me/DerpFestWalls</string>
     <string name="about_git_title">ROM 原始碼</string>
     <string name="about_git_summary">在 GitHub 查看我們的原始碼</string>
-    <string name="about_git_link" translatable="false">https://github.com/DerpFest-AOSP</string>
     <string name="about_devices_git_title">裝置原始碼</string>
     <string name="about_devices_git_summary">在 GitHub 查看我們的裝置來源</string>
-    <string name="about_devices_git_link" translatable="false">https://github.com/DerpFest-Devices</string>
     <string name="about_phone_title">關於手機</string>
     <string name="about_phone_summary">開啟系統的關於頁面</string>
 
@@ -514,8 +509,8 @@
 
     <!-- About - Easter Egg -->
     <plurals name="show_derped_countdown">
-        <item quantity="one">您距離變為 derp\'d 還剩 <xliff:g id="derp_count">%1$d</xliff:g> 步。</item>
-        <item quantity="other">您距離變為 derp\'d 還剩 <xliff:g id="derp_count">%1$d</xliff:g> 步。</item>
+        <item quantity="one">您距離變為 ZeroOne 還剩 <xliff:g id="derp_count">%1$d</xliff:g> 步。</item>
+        <item quantity="other">您距離變為 ZeroOne 還剩 <xliff:g id="derp_count">%1$d</xliff:g> 步。</item>
     </plurals>
 
     <string name="about_easter_egg_unlock_bonus">您解鎖了另一個毫無用處的功能。</string>

@@ -97,7 +97,7 @@
     <string name="keyguard_affordance_single_tap_title">Защита ключей доступна одним нажатием</string>
     <string name="monet_engine_style_monochromatic">Монохромный</string>
     <string name="monet_engine_whole_palette_title">Вся палитра</string>
-    <string name="customisation_settings_title">Настройки DerpFest</string>
+    <string name="customisation_settings_title">Настройки ZeroOne</string>
     <string name="qs_show_auto_brightness_title">Значок автояркости</string>
     <string name="monet_engine_whole_palette_summary">Сделать, чтобы выбор яркости и насыщенности влияли и на вторичные цвета</string>
     <string name="enable_fingerprint_ripple_effect_title">Анимация разблокировки</string>

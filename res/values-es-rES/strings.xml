@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="customisation_settings_title">Personalizaciones de DerpFest</string>
+    <string name="customisation_settings_title">Personalizaciones de ZeroOne</string>
     <string name="monet_settings">Ajustes de Monet</string>
     <string name="statusbar_title">Barra de estado</string>
     <string name="statusbar_summary">Ajusta los elementos de la barra de estado</string>
@@ -480,7 +480,7 @@
     <string name="ls_media_art_blur_level_title">Nivel de Difuminado de Arte Multimedia</string>
     <string name="ls_media_art_blur_level_summary">Intensidad de Difuminado Cuando se Aplica el Filtro de Desenfoque</string>
     <string name="about_title">Acerca de</string>
-    <string name="about_summary">Acerca de DerpFest y enlaces útiles</string>
+    <string name="about_summary">Acerca de ZeroOne y enlaces útiles</string>
     <string name="no_browser">Elige un navegador predeterminado</string>
     <string name="about_team_category">Nuestro equipo</string>
     <string name="about_external_category">Enlaces externos</string>
@@ -492,19 +492,14 @@
     <string name="about_qa_git" translatable="false">https://github.com/fryevia</string>
     <string name="about_site_title">Sitio web</string>
     <string name="about_site_summary">Visita DerpFest.org</string>
-    <string name="about_site_link" translatable="false">https://derpfest.org/</string>
     <string name="about_tg_title">Grupo de Telegram</string>
     <string name="about_tg_summary">Grupo oficial y global de Telegram</string>
-    <string name="about_tg_link" translatable="false">https://t.me/DerpFestAOSP</string>
     <string name="about_wall_title">Fondos de pantalla</string>
     <string name="about_wall_summary">Canal de Telegram con fondos de pantalla hechos por la comunidad</string>
-    <string name="about_wall_link" translatable="false">https://t.me/DerpFestWalls</string>
     <string name="about_git_title">Código fuente de la ROM</string>
     <string name="about_git_summary">Consulta nuestro código en GitHub</string>
-    <string name="about_git_link" translatable="false">https://github.com/DerpFest-AOSP</string>
     <string name="about_devices_git_title">Código fuente de los dispositivos</string>
     <string name="about_devices_git_summary">Consulta el código de nuestros dispositivos en GitHub</string>
-    <string name="about_devices_git_link" translatable="false">https://github.com/DerpFest-Devices</string>
     <string name="about_phone_title">Acerca del teléfono</string>
     <string name="about_phone_summary">Abre la página de información del sistema</string>
     <string name="about_device_category">Enlaces específicos del dispositivo</string>

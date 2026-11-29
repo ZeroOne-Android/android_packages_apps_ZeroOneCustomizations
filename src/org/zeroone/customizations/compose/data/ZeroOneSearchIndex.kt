@@ -448,7 +448,7 @@ object ZeroOneSearchIndex {
 
         val aboutCat = s(R.string.about_title)
         add(TARGET_ABOUT, aboutCat, generalSec, s(R.string.about_title),
-            Icons.Rounded.Info, s(R.string.about_summary), "derpfest team telegram github links")
+            Icons.Rounded.Info, s(R.string.about_summary), "zeroone derpfest upstream telegram github links")
 
         return entries
     }

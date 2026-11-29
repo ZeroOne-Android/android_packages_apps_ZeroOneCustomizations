@@ -7,7 +7,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- App name --> 
-    <string name="customisation_settings_title">DerpFest 自定义设置</string>
+    <string name="customisation_settings_title">ZeroOne 自定义设置</string>
 
     <!-- Home page -->
     <string name="monet_settings">Monet 设置</string>
@@ -498,7 +498,7 @@
 
     <!-- About -->
     <string name="about_title">关于</string>
-    <string name="about_summary">关于 DerpFest 与一些有用的链接</string>
+    <string name="about_summary">关于 ZeroOne 与一些有用的链接</string>
     <string name="no_browser">请选择默认浏览器</string>
     <string name="about_team_category">我们的团队</string>
     <string name="about_external_category">外部链接</string>

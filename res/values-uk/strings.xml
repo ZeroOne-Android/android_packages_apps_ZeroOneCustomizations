@@ -6,13 +6,11 @@
     <string name="about_device_fw">Необхідна прошивка</string>
     <!-- Firmware link -->
     <string name="about_device_recovery">Рекомендоване рекавері</string>
-    <string name="about_devices_git_link">https://github.com/DerpFest-Devices</string>
     <string name="about_devices_git_summary">Перегляньте наші сурси девайсів на GitHub</string>
     <string name="about_devices_git_title">Вихідний код девайсів</string>
     <string name="about_dev_name">Александер Брунсвіг</string>
     <string name="about_dev_title">Головний розробник</string>
     <string name="about_external_category">Зовнішні посилання</string>
-    <string name="about_git_link">https://github.com/DerpFest-AOSP</string>
     <string name="about_git_summary">Перегляньте наш вихідний код на GitHub</string>
     <string name="about_git_title">Вихідний код</string>
     <string name="about_phone_summary">Відкрити сторінку «Про пристрій»</string>
@@ -20,17 +18,14 @@
     <string name="about_qa_git">https://github.com/fryevia</string>
     <string name="about_qa_name">Девід Сетьяван</string>
     <string name="about_qa_title">Голова QA</string>
-    <string name="about_site_link">https://derpfest.org/</string>
     <string name="about_site_summary">Відвідати DerpFest.org</string>
     <string name="about_site_title">Сайт</string>
-    <string name="about_summary">Про DerpFest та корисні посилання</string>
+    <string name="about_summary">Про ZeroOne та корисні посилання</string>
     <string name="about_team_category">Наша команда</string>
-    <string name="about_tg_link">https://t.me/DerpFestAOSP</string>
     <string name="about_tg_summary">Офіційна, Глобальна група Telegram</string>
     <string name="about_tg_title">Група Telegram</string>
     <!-- About -->
     <string name="about_title">Про нас</string>
-    <string name="about_wall_link">https://t.me/DerpFestWalls</string>
     <string name="about_wall_summary">Канал шпалер спільноти в Telegram</string>
     <string name="about_wall_title">Шпалери</string>
     <string name="ambient_media_art_summary">Відображати обкладинки медіафайлів на екрані Ambient, якщо доступно</string>
@@ -46,7 +41,7 @@
     <!-- Heads-up -->
     <string name="compact_heads_up_notifications_enabled_title">Компактні сповіщення</string>
     <!-- App name -->
-    <string name="customisation_settings_title">Кастомізації DerpFest</string>
+    <string name="customisation_settings_title">Кастомізації ZeroOne</string>
     <string name="dark_mode_summary_default">Увімкнути темну тему системи</string>
     <string name="dark_mode_summary_powersave">Ввімкнено енергозбереження</string>
     <string name="dashboard_category_title">Інформаційна панель</string>
