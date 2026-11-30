@@ -101,9 +101,13 @@ fun ZeroOneHubScreen(modifier: Modifier = Modifier) {
         searchQuery = ""
     }
 
-    val qsStyleLabel = stringResource(
-        if (state.qsPanelCircular) R.string.qs_panel_style_circular else R.string.qs_panel_style_card,
-    )
+    val qsStyleLabel = if (state.qsCcStyle != 0) {
+        stringResource(zeroOneCcPresetTitleRes(state.qsCcStyle))
+    } else {
+        stringResource(
+            if (state.qsPanelCircular) R.string.qs_panel_style_circular else R.string.qs_panel_style_card,
+        )
+    }
     val blurMetricValue = if (state.blursEnabled) {
         stringResource(R.string.blur_intensity_value, state.blurIntensity)
     } else {

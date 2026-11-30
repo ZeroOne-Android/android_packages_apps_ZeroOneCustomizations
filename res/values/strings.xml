@@ -1046,6 +1046,29 @@
     <string name="zeroone_qs_tile_style_pastel">Pastel</string>
     <string name="zeroone_qs_tile_style_pastel_summary">Soft tonal tiles from your wallpaper colors</string>
 
+    <!-- ZeroOne QS Control Center presets (Settings.Secure zeroone_qs_cc_style) -->
+    <string name="zeroone_qs_cc_section_title">Control Center style</string>
+    <string name="zeroone_qs_cc_section_subtitle">Redesigned panel layout, tiles, and vertical brightness &amp; volume sliders</string>
+    <string name="zeroone_qs_cc_live_hint">Interactive preview — tap tiles or drag sliders</string>
+    <string name="zeroone_qs_cc_preset_default">ZeroOne</string>
+    <string name="zeroone_qs_cc_preset_default_tag">Expressive AOSP</string>
+    <string name="zeroone_qs_cc_preset_oxygen">OxygenOS 15</string>
+    <string name="zeroone_qs_cc_preset_oxygen_tag">High-contrast matte</string>
+    <string name="zeroone_qs_cc_preset_coloros">ColorOS 16</string>
+    <string name="zeroone_qs_cc_preset_coloros_tag">Frosted glass</string>
+    <string name="zeroone_qs_cc_preset_hyperos">HyperOS 3</string>
+    <string name="zeroone_qs_cc_preset_hyperos_tag">Bold minimal</string>
+    <string name="zeroone_qs_cc_preset_ios">iOS 26</string>
+    <string name="zeroone_qs_cc_preset_ios_tag">Liquid Glass</string>
+    <string name="zeroone_qs_cc_preset_originos">OriginOS 6</string>
+    <string name="zeroone_qs_cc_preset_originos_tag">Monet bento</string>
+    <string name="zeroone_qs_cc_labels_title">Control Center tile labels</string>
+    <string name="zeroone_qs_cc_labels_auto">Preset default</string>
+    <string name="zeroone_qs_cc_labels_show">Show labels</string>
+    <string name="zeroone_qs_cc_labels_hide">Icon only</string>
+    <string name="zeroone_qs_cc_active_banner_title">%1$s Control Center active</string>
+    <string name="zeroone_qs_cc_active_banner_summary">Top connectivity pills, 2x2 media card, and vertical brightness &amp; volume capsules are styled automatically. Switch to ZeroOne preset to customize classic card shapes.</string>
+
     <!-- Boot animation -->
     <string name="zeroone_bootanim_title">Boot animation</string>
     <string name="zeroone_bootanim_summary">The animation played while your phone starts</string>

@@ -154,6 +154,8 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
         Settings.Secure.putStringForUser(cr, key, value, UserHandle.USER_CURRENT)
     }
 
+    var ccStyle by remember { mutableIntStateOf(getSecInt(KEY_QS_CC_STYLE, 0)) }
+    var ccShowLabels by remember { mutableIntStateOf(getSecInt(KEY_QS_CC_SHOW_LABELS, -1)) }
     var panelStyle by remember { mutableIntStateOf(getSecInt(KEY_QS_PANEL_STYLE, 0)) }
     var tileStyle by remember { mutableIntStateOf(getSecInt(KEY_QS_TILE_STYLE, 0)) }
     var dualShade by remember { mutableStateOf(QsShadePanels.isDualShadeEnabled(context)) }
@@ -221,6 +223,8 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
         }
         val lifecycleObserver = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
+                ccStyle = getSecInt(KEY_QS_CC_STYLE, 0)
+                ccShowLabels = getSecInt(KEY_QS_CC_SHOW_LABELS, -1)
                 panelStyle = getSecInt(KEY_QS_PANEL_STYLE, 0)
                 tileStyle = getSecInt(KEY_QS_TILE_STYLE, 0)
                 dualShade = QsShadePanels.isDualShadeEnabled(context)
@@ -318,20 +322,98 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // 1. Live QS Panel Preview
-            QsPanelLivePreviewCard(
-                styleIsCircular = styleIsCircular,
-                tileShape = tileShape,
-                tileIconShape = tileIconShape,
-                hideLabels = hideLabels,
-                brightnessShape = brightnessShape,
-                sliderThickness = sliderThickness,
-                sliderThumbShape = sliderThumbShape,
-                showAutoBrightness = showAutoBrightness,
-            )
+            // 1. Live Interactive QS / Control Center Preview
+            if (ccStyle != 0) {
+                ZeroOneCcInteractiveHeroPreview(
+                    presetId = ccStyle,
+                    labelOverride = ccShowLabels,
+                )
+            } else {
+                QsPanelLivePreviewCard(
+                    styleIsCircular = styleIsCircular,
+                    tileShape = tileShape,
+                    tileIconShape = tileIconShape,
+                    hideLabels = hideLabels,
+                    brightnessShape = brightnessShape,
+                    sliderThickness = sliderThickness,
+                    sliderThumbShape = sliderThumbShape,
+                    showAutoBrightness = showAutoBrightness,
+                )
+            }
+
+            // 1b. Control Center Theme Gallery (ZeroOne / OxygenOS 15 / ColorOS 16 / HyperOS 3 / iOS 26 / OriginOS 6)
+            SettingsCard(
+                title = stringResource(R.string.zeroone_qs_cc_section_title),
+                icon = Icons.Rounded.AutoAwesome,
+            ) {
+                Text(
+                    text = stringResource(R.string.zeroone_qs_cc_section_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+                ZeroOneCcPresetGallery(
+                    selectedPreset = ccStyle,
+                    onSelectPreset = { presetId ->
+                        ccStyle = presetId
+                        putSecInt(KEY_QS_CC_STYLE, presetId)
+                    },
+                )
+                AnimatedVisibility(visible = ccStyle != 0) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.zeroone_qs_cc_labels_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+                        )
+                        CompactChoiceGrid(
+                            choices = listOf(
+                                ChoiceItem(
+                                    value = -1,
+                                    title = stringResource(R.string.zeroone_qs_cc_labels_auto),
+                                    icon = Icons.Rounded.AutoAwesome,
+                                ),
+                                ChoiceItem(
+                                    value = 1,
+                                    title = stringResource(R.string.zeroone_qs_cc_labels_show),
+                                    icon = Icons.Rounded.ViewModule,
+                                ),
+                                ChoiceItem(
+                                    value = 0,
+                                    title = stringResource(R.string.zeroone_qs_cc_labels_hide),
+                                    icon = Icons.Rounded.LabelOff,
+                                ),
+                            ),
+                            selected = ccShowLabels,
+                            onSelect = { mode ->
+                                ccShowLabels = mode
+                                putSecInt(KEY_QS_CC_SHOW_LABELS, mode)
+                            },
+                        )
+                    }
+                }
+            }
+
+            AnimatedVisibility(visible = ccStyle != 0) {
+                InfoBannerCard(
+                    title = stringResource(
+                        R.string.zeroone_qs_cc_active_banner_title,
+                        stringResource(zeroOneCcPresetTitleRes(ccStyle)),
+                    ),
+                    summary = stringResource(R.string.zeroone_qs_cc_active_banner_summary),
+                    actionLabel = if (!dualShade && QsShadePanels.canChangeShadePanels(context)) {
+                        stringResource(R.string.qs_layout_open_shade_panels)
+                    } else null,
+                    onActionClick = if (!dualShade && QsShadePanels.canChangeShadePanels(context)) {
+                        { QsShadePanels.launchShadePanels(context, MetricsEvent.DERPFEST) }
+                    } else null,
+                )
+            }
 
             // 2. Dual shade banner when modern card mode + Separate panels is active
-            AnimatedVisibility(visible = !styleIsCircular && dualShade) {
+            AnimatedVisibility(visible = ccStyle == 0 && !styleIsCircular && dualShade) {
                 InfoBannerCard(
                     title = stringResource(R.string.qs_layout_dual_shade_banner_title),
                     summary = stringResource(R.string.qs_layout_dual_shade_banner_summary),
@@ -344,7 +426,8 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                 )
             }
 
-            // 3. Panel & Tiles Card
+            // 3. Classic Panel & Tiles Card (shown for ZeroOne Expressive default preset)
+            AnimatedVisibility(visible = ccStyle == 0) {
             SettingsCard(
                 title = stringResource(R.string.df_qs_section_panel),
                 icon = Icons.Rounded.DashboardCustomize,
@@ -476,6 +559,7 @@ fun QsSettingsScreen(modifier: Modifier = Modifier) {
                         putSysInt(KEY_QS_BOUNCY_MOTION, if (enabled) 1 else 0)
                     },
                 )
+            }
             }
 
             // 4. Appearance & Header Card

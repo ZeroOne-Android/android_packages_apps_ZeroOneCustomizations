@@ -313,6 +313,9 @@ object ZeroOneSearchIndex {
         add(TARGET_QS, qsCat, qsGeneral, s(R.string.qs_panel_style_title),
             Icons.Rounded.DashboardCustomize, s(R.string.qs_panel_style_summary),
             "card circular classic modern dual shade")
+        add(TARGET_QS, qsCat, qsGeneral, s(R.string.zeroone_qs_cc_section_title),
+            Icons.Rounded.DashboardCustomize, s(R.string.zeroone_qs_cc_section_subtitle),
+            "control center oxygenos coloros hyperos ios liquid glass originos vertical brightness volume slider")
         add(TARGET_QS, qsCat, qsGeneral, s(R.string.qs_tile_shape_title),
             Icons.Rounded.DashboardCustomize, null, "tile shape dynamic rounded square circle")
         add(TARGET_QS, qsCat, qsGeneral, s(R.string.qs_tile_icon_shape_title),

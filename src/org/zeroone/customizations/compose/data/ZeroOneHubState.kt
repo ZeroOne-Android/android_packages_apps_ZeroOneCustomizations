@@ -115,6 +115,8 @@ class ZeroOneHubState(private val context: Context) {
         private set
     var qsPanelCircular by mutableStateOf(readQsPanelCircular())
         private set
+    var qsCcStyle by mutableIntStateOf(readQsCcStyle())
+        private set
     var monetStyleLabel by mutableStateOf(readMonetStyleLabel())
         private set
     var animationPresetLabel by mutableStateOf(readAnimationPresetLabel())
@@ -133,6 +135,7 @@ class ZeroOneHubState(private val context: Context) {
         edgeLightEnabled = readEdgeLightEnabled()
         dynamicBarEnabled = readDynamicBarEnabled()
         qsPanelCircular = readQsPanelCircular()
+        qsCcStyle = readQsCcStyle()
         monetStyleLabel = readMonetStyleLabel()
         animationPresetLabel = readAnimationPresetLabel()
         bootAnimationLabel = readBootAnimationLabel()
@@ -203,6 +206,9 @@ class ZeroOneHubState(private val context: Context) {
     private fun readQsPanelCircular(): Boolean =
         Settings.Secure.getIntForUser(cr, KEY_QS_PANEL_STYLE, 0, UserHandle.USER_CURRENT) == 1
 
+    private fun readQsCcStyle(): Int =
+        Settings.Secure.getIntForUser(cr, KEY_QS_CC_STYLE, 0, UserHandle.USER_CURRENT)
+
     private fun readMonetStyleLabel(): String {
         val raw = Settings.Secure.getStringForUser(
             cr,
@@ -245,6 +251,7 @@ class ZeroOneHubState(private val context: Context) {
         const val KEY_EDGE_LIGHT_ENABLED = "edge_light_enabled"
         const val KEY_DYNAMIC_BAR_ENABLED = "ax_dynamic_bar_enabled"
         const val KEY_QS_PANEL_STYLE = "qs_panel_style"
+        const val KEY_QS_CC_STYLE = "zeroone_qs_cc_style"
     }
 }
 
